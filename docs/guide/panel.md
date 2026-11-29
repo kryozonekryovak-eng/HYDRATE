@@ -1,0 +1,174 @@
+# The panel
+
+[User guide](README.md) › The panel
+
+HYDRATE's window looks like the Hydrasynth's top panel, without the keys. It has six sections with a name, and the
+MASTER VOLUME and VOICE SPREAD knobs at the top left.
+
+- [Using the mouse](#using-the-mouse)
+- [Section zoom and window size](#section-zoom-and-window-size)
+- [MASTER VOLUME and VOICE SPREAD](#master-volume-and-voice-spread)
+- [SETUP](#setup)
+- [MAIN SYSTEMS](#main-systems)
+- [MASTER CONTROL](#master-control)
+- [MODULE SELECT](#module-select)
+- [FILTER CONTROLS](#filter-controls)
+- [ARPEGGIATOR](#arpeggiator)
+
+## Using the mouse
+
+| To | Do this |
+|---|---|
+| Turn a knob or an encoder | Drag it up or down. |
+| Turn it in fine steps | Hold **Shift** while you drag. |
+| Turn it a step at a time | Use the mouse wheel on it (with **Shift**: finer). |
+| Set it back to its default | Double-click it. |
+| Pick a value from a list | Click the field in the display (waves by group, mod sources, destinations, filter types …). |
+| Use the DAW's menu for a control | Right-click it: your DAW's menu for that parameter opens (automation, MIDI learn …). A right click never changes a value. |
+
+## Section zoom and window size
+
+Click a section's name (SETUP, MAIN SYSTEMS, MASTER CONTROL, ARPEGGIATOR, FILTER CONTROLS or MODULE SELECT) and that
+section fills the window. It stays sharp and you can play it as usual. This helps on small screens and laptops.
+
+To see the whole panel again: click the **X**, press **Esc**, click beside the section, or click its name again.
+
+To make the whole window larger or smaller, drag its bottom-right corner. HYDRATE remembers the size: the next
+HYDRATE you open has it too.
+
+## MASTER VOLUME and VOICE SPREAD
+
+![MASTER VOLUME, VOICE SPREAD and SETUP](img/setup.jpg)
+
+- **MASTER VOLUME**: HYDRATE's output level.
+- **VOICE SPREAD**: spreads the voices across the stereo field, with a little detune (up to ±7 cents) and a little
+  filter variation for each note. At 0 it is off.
+
+Both are saved with your DAW project, not with the patch: a new patch keeps your volume and spread.
+
+## SETUP
+
+| Control | What it does |
+|---|---|
+| **8 VOICES / 16 VOICES** | How many notes can play at the same time. More voices can use more CPU when you play many notes. |
+| **ECO / HIGH** | Sound quality. HIGH runs the voices at twice the sample rate (more CPU). ECO runs them at the sample rate and saves CPU. |
+| **HOST SYNC** | On (blue, the default): HYDRATE's tempo is the DAW's tempo. Off: it is the arpeggiator's TEMPO knob. The tempo drives the arpeggiator and everything set to BPM sync (LFOs, envelopes, vibrato, delay, effects). |
+| **PANIC** | Stops every note at once (for a note that hangs). |
+
+The VOICE ACTIVITY lights show which voices are playing. These settings are saved with the DAW project, not with the patch.
+
+## MAIN SYSTEMS
+
+![MAIN SYSTEMS](img/main-systems.jpg)
+
+| Control | What it does |
+|---|---|
+| **Patch encoder** (the large knob) | Steps through the patches: drag it up or down, or use the mouse wheel on it. |
+| **Display** | The patch's number, category and name. It also shows messages, for example `SAVED: <name>`, and the LOW SPLIT key. When an oscillator's page is open it shows the wave; otherwise the output. |
+| **◀ ▶** (-1 / +1) | The previous or the next patch. |
+| **BROWSE** | A list of all patches by category; your own patches under *User*. At the end: *Reload user patches* and *Open patch folder*. |
+| **SAVE** | Saves the sound as a patch of your own. See [Patches](patches.md#save-a-patch). |
+| **INIT** | A menu: *Init the patch* (a plain starting sound), or *Init &lt;module&gt;* for the module open in the display. |
+| **RANDOM** | Each press makes a new random sound: waves, Mutants, filters, envelopes, LFOs and four mod-matrix slots, in musical ranges and at the level of the factory sounds. With **Shift**, on a module's page: only that module is randomized. |
+| **HOME** | Shows the macros in the display (the HOME page). |
+| **LOW SPLIT** | Splits the keyboard. See below. |
+
+**LOW SPLIT:** press it, then play a key: the button blinks and the display shows `SPLIT: PLAY KEY` until you do.
+That key is the split point. The keys below it play one mono bass voice (legato, last note wins); the keys from
+there up play the patch as usual, through the arpeggiator too. The display shows the split key, for example
+`SPLIT C3`. Press LOW SPLIT again to switch it off. The split is saved with the DAW project.
+
+## MASTER CONTROL
+
+![MASTER CONTROL with the OSC 1 page](img/master-control.jpg)
+
+The large display shows one **page** of the module you opened, with eight **fields**: four at the top, four at the
+bottom. Each field belongs to the encoder and the button next to it:
+
+- the four encoders above the display and the four below it turn the eight fields;
+- the button under a top encoder (or above a bottom encoder) does what its field's button does: open a sub-page
+  (`Edit...`), switch something on or off, or tap a tempo;
+- a click on a field opens its list of values.
+
+A button is lit when its field is in use; an empty field has a dark button.
+
+The display's top line shows the module's name and, when it has more than one page, the page (for example `PAGE 1/2`). On HOME it shows how many voices play and the tempo.
+
+The buttons on the right side:
+
+| Button | What it does |
+|---|---|
+| **EXIT** | One step back: from a sub-page to the module's first page, from there to HOME. |
+| **VOICE** | Opens the VOICE module (four pages): Poly, Mono and Unison modes, stereo width, Warm Mode; pitch bend range, vibrato, glide; key and scale, sustain pedal, Snap; VoiceMod. |
+| **▲ ▼** | The previous or the next page of the module. |
+| **MACRO ASSIGN** | The macros' settings. See below. |
+| **MOD MATRIX** | The 32 modulation slots. See below. |
+
+A module's button in MODULE SELECT opens its first page; pressing it again goes to its next page.
+
+**HOME** shows the eight macros. Turn a macro with its encoder; its button switches the macro's button value on or off.
+
+**MACRO ASSIGN** first lists the eight macros. Press a macro's button (`Edit...`) to open its four pages:
+
+1. Destinations 1–4 (top row) and their depth (bottom row).
+2. Destinations 5–8 and their depth.
+3. The value each destination takes when the macro's button is on (BtnVal 1–8).
+4. The macro's name, its knob value and its button.
+
+**MOD MATRIX** has 32 slots, four per page (eight pages). Each slot has a **source** (for example an LFO, an
+envelope, velocity, the mod wheel) and a **destination** (almost any setting), and a **depth** (the bottom row). The
+top field shows the source on its first line and the destination on its second. Press the field's button to switch
+its encoder between the source and the destination (the button lights while it turns the destination).
+
+## MODULE SELECT
+
+![MODULE SELECT](img/module-select.jpg)
+
+MODULE SELECT is the synth's signal flow, drawn with one button per module. Press a button to open that module's
+pages in MASTER CONTROL; the button lights while its module is open.
+
+| Row | Modules |
+|---|---|
+| Sound sources | OSC 1 → MUTANT 1 → MUTANT 2, OSC 2 → MUTANT 3 → MUTANT 4, OSC 3, RING-NOISE |
+| Mix and filters | MIXER → FILTER 1 and FILTER 2 → AMP |
+| Effects | PRE-FX → DELAY and REVERB → POST-FX |
+| Modulation | ENV 1–5 (top row), LFO 1–5 (bottom row) |
+
+## FILTER CONTROLS
+
+![FILTER CONTROLS](img/filter-controls.jpg)
+
+Five knobs for the filter chosen with **FILTER 1** or **FILTER 2**:
+
+| Knob | Filter 1 | Filter 2 |
+|---|---|---|
+| **CUTOFF** | Cutoff | Cutoff |
+| **RESONANCE** | Resonance | Resonance |
+| **DRIVE / MORPH** | Drive | Morph (LP-BP-HP or LP-Notch-HP) |
+| **ENV 1** | How much ENV 1 moves the cutoff | the same for Filter 2 |
+| **LFO 1** | How much LFO 1 moves the cutoff | the same for Filter 2 |
+
+ENV 1 and LFO 1 are bipolar: the middle is 0, left is negative, right is positive. The filter's type and its other
+settings are on the FILTER 1 and FILTER 2 pages (MODULE SELECT).
+
+## ARPEGGIATOR
+
+![ARPEGGIATOR](img/arpeggiator.jpg)
+
+| Control | What it does |
+|---|---|
+| **TEMPO** | The arpeggiator's tempo, when HOST SYNC is off. |
+| **RATCHET** | Repeats each step 1, 2, 4 or 8 times. |
+| **CHANCE** | How likely a step is to ratchet (with RATCHET above 1). |
+| **GATE** | How long each note is held. |
+| **MODE** | Up, Down, Up/Dn, Up & Dn, Order, Random, Chord or Phrase (64 phrases). |
+| **OCTAVE** | How many octaves the arpeggio covers (1–6). |
+| **DIVISION** | The length of a step, from 1/1 to 1/64, straight or triplet (T). |
+| **SWING** | 50 % is straight; above that, every first step of a pair gets longer and the second shorter (up to 75 %). |
+| **ON** | Switches the arpeggiator on or off. |
+| **EDIT** | Opens the arpeggiator's two pages in MASTER CONTROL: also the octave mode, the length, the phrase (1–64), the step offset and Clock Lock (with HOST SYNC on and the DAW playing, an arpeggio starts on the DAW's beat grid, not at the moment you press the key). |
+| **LATCH** | The arpeggio keeps playing after you let go of the keys. |
+| **TRIPLET** | Switches DIVISION between straight and triplet values. |
+| **TAP TEMPO** | Tap it three or four times in time: TEMPO follows (30–300 BPM). It blinks on the beat. |
+
+The ARP STEP lights below show the step that plays.

@@ -10,6 +10,8 @@ describes it.
 
 ![HYDRATE](docs/panel.png)
 
+**[User guide](docs/guide/README.md)**: getting started, the panel, patches, troubleshooting.
+
 ## Download
 
 [Actions](https://github.com/swtdr34mz-afk/HYDRATE/actions) → the newest green run → **Artifacts** at the bottom:
