@@ -212,6 +212,9 @@ jobs:
           lipo -info "$o/HYDRATE.vst3/Contents/MacOS/HYDRATE"
           ditto -c -k --sequesterRsrc --keepParent $o $o.zip
           tar -czf $o.tar.gz $o   # (the same as a .tar.gz: some Macs' unzip had lost the plugins' signatures)
+          # the installer: VST3, AU and app in their folders, without the xattr step (packaging/macos/build_pkg.sh)
+          packaging/macos/build_pkg.sh "$a" HYDRATE-macOS.pkg
+          pkgutil --payload-files HYDRATE-macOS.pkg
       - name: pluginval (Linux)
         # the same check as on Windows, in a virtual screen. Up to three tries: pluginval's own VST3 host (stock JUCE 8
         # code) can crash by itself at the end of its parameter fuzz test (Tracktion/pluginval#177); a plug-in that
@@ -257,6 +260,7 @@ jobs:
           path: |
             HYDRATE-*.zip
             HYDRATE-*.tar.gz
+            HYDRATE-*.pkg
       - name: release
         if: startsWith(github.ref, 'refs/tags/v') && (github.event_name == 'release' || github.event_name == 'push')
         uses: softprops/action-gh-release@v2
@@ -264,6 +268,7 @@ jobs:
           files: |
             HYDRATE-*.zip
             HYDRATE-*.tar.gz
+            HYDRATE-*.pkg
       - name: automatic release (a new version on main)
         # the Windows and the Mac job each put their downloads in: the first makes the release, the other adds to it
         # (by hand - Actions -> build -> Run workflow on main: a download the release is missing is added to it)
@@ -274,7 +279,7 @@ jobs:
         run: |
           v=$(sed -n 's/^project(HYDRATE VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
           if [ -z "$v" ]; then echo "no version found"; exit 0; fi
-          files=$(ls HYDRATE-*.zip HYDRATE-*.tar.gz 2>/dev/null || true)   # (Windows: no .tar.gz)
+          files=$(ls HYDRATE-*.zip HYDRATE-*.tar.gz HYDRATE-*.pkg 2>/dev/null || true)   # (Windows: no .tar.gz, no .pkg)
           [ -n "$files" ] || { echo "nothing to release"; exit 0; }
           if [ "${{ github.event_name }}" = workflow_dispatch ]; then
             have=$(gh release view "v$v" --json assets -q '.assets[].name' 2>/dev/null || true)

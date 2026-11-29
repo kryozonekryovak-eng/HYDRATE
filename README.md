@@ -14,7 +14,41 @@ describes it.
 
 [Actions](https://github.com/swtdr34mz-afk/HYDRATE/actions) → the newest green run → **Artifacts** at the bottom:
 `HYDRATE-Windows`, `HYDRATE-macOS` (a GitHub sign-in is needed for artifacts). The
-[releases](https://github.com/swtdr34mz-afk/HYDRATE/releases/latest) carry the same files.
+[releases](https://github.com/swtdr34mz-afk/HYDRATE/releases/latest) carry the same files. On the Mac,
+`HYDRATE-macOS.pkg` is the installer: it puts the VST3, the AU and the app in place, no Terminal needed (see
+[Installing on the Mac](#installing-on-the-mac)).
+
+## Installing on the Mac
+
+macOS 10.13 or newer, Apple Silicon and Intel. With the installer (recommended, no Terminal needed):
+
+1. Download `HYDRATE-macOS.pkg` from the [latest release](https://github.com/swtdr34mz-afk/HYDRATE/releases/latest)
+   and double-click it.
+2. The installer is not signed by Apple. If the Mac says it cannot check the file: click *Done*, open
+   *System Settings → Privacy & Security*, choose *Open Anyway* next to "HYDRATE-macOS.pkg" and enter your password.
+   (Up to macOS 14, a right-click on the file → *Open* is enough.)
+3. Follow the steps. As the destination, choose *Install for all users of this computer* or *Install for me only*;
+   under *Customize* you can leave out the VST3, the AU or the app.
+4. Restart your DAW or let it scan its plugins again. HYDRATE is under the instruments, maker swtdr34mz. In Ableton
+   Live, turn on *Settings → Plug-Ins → Use VST3 Plug-in System Folders*.
+
+Where the files go:
+
+| | all users | only for me |
+|---|---|---|
+| VST3 | `/Library/Audio/Plug-Ins/VST3/HYDRATE.vst3` | `~/Library/Audio/Plug-Ins/VST3/HYDRATE.vst3` |
+| AU | `/Library/Audio/Plug-Ins/Components/HYDRATE.component` | `~/Library/Audio/Plug-Ins/Components/HYDRATE.component` |
+| App | `/Applications/HYDRATE.app` | `~/Applications/HYDRATE.app` |
+
+A new version: run the new installer over the old one, it replaces it. To remove HYDRATE, delete the three files. If
+you copied HYDRATE into another folder by hand before, delete that old copy, or the DAW finds HYDRATE twice.
+
+By hand (without the installer): unpack the `.tar.gz`, copy `HYDRATE.vst3` to `~/Library/Audio/Plug-Ins/VST3/` and
+`HYDRATE.component` to `~/Library/Audio/Plug-Ins/Components/`. Then run once in the Terminal:
+```
+xattr -cr ~/Library/Audio/Plug-Ins/VST3/HYDRATE.vst3 ~/Library/Audio/Plug-Ins/Components/HYDRATE.component
+```
+`HYDRATE.app` is the standalone app.
 
 ## Installieren (kurz auf Deutsch)
 
@@ -24,8 +58,33 @@ describes it.
 3. Cubase starten (oder *Studio → VST-PlugIn-Manager → Aktualisieren*). HYDRATE steht unter den Instrumenten,
    Hersteller swtdr34mz.
 
-**Mac (Ableton, Logic, ...):** Am besten die `.tar.gz` nehmen. `HYDRATE.vst3` nach `~/Library/Audio/Plug-Ins/VST3/`,
-`HYDRATE.component` nach `~/Library/Audio/Plug-Ins/Components/`. Dann einmal im Terminal:
+**Mac (Ableton, Logic, Bitwig, ...):** macOS 10.13 oder neuer, Apple Silicon und Intel.
+
+Mit dem Installer (empfohlen, ohne Terminal):
+1. `HYDRATE-macOS.pkg` aus dem [neuesten Release](https://github.com/swtdr34mz-afk/HYDRATE/releases/latest) laden
+   und doppelklicken.
+2. Der Installer ist nicht von Apple signiert. Meldet der Mac, er könne die Datei nicht prüfen: *Fertig* klicken, dann
+   *Systemeinstellungen → Datenschutz & Sicherheit*, unten bei „HYDRATE-macOS.pkg“ *Trotzdem öffnen* wählen und das
+   Passwort eingeben. (Bis macOS 14 reicht: Rechtsklick auf die Datei → *Öffnen*.)
+3. Den Schritten folgen. Beim Ziel *Für alle Benutzer* oder *Nur für mich* wählen; unter *Anpassen* lassen sich VST3,
+   AU und App einzeln abwählen.
+4. Die DAW neu starten oder ihre Plugins neu scannen lassen. HYDRATE steht unter den Instrumenten, Hersteller
+   swtdr34mz. In Ableton Live dazu unter *Einstellungen → Plug-Ins* die VST3-Systemordner einschalten.
+
+Dort liegt danach:
+
+| | für alle Benutzer | nur für mich |
+|---|---|---|
+| VST3 | `/Library/Audio/Plug-Ins/VST3/HYDRATE.vst3` | `~/Library/Audio/Plug-Ins/VST3/HYDRATE.vst3` |
+| AU | `/Library/Audio/Plug-Ins/Components/HYDRATE.component` | `~/Library/Audio/Plug-Ins/Components/HYDRATE.component` |
+| App | `/Applications/HYDRATE.app` | `~/Applications/HYDRATE.app` |
+
+Neue Version: den neuen Installer einfach darüber laufen lassen, die alte wird ersetzt. Entfernen: die drei Dateien
+löschen. Wer HYDRATE früher von Hand in einen anderen Ordner kopiert hat, löscht diese alte Kopie, sonst findet die DAW
+HYDRATE doppelt.
+
+Von Hand (ohne Installer): die `.tar.gz` entpacken, `HYDRATE.vst3` nach `~/Library/Audio/Plug-Ins/VST3/` und
+`HYDRATE.component` nach `~/Library/Audio/Plug-Ins/Components/` kopieren. Dann einmal im Terminal:
 ```
 xattr -cr ~/Library/Audio/Plug-Ins/VST3/HYDRATE.vst3 ~/Library/Audio/Plug-Ins/Components/HYDRATE.component
 ```
@@ -92,7 +151,8 @@ name again brings the whole panel back. Drag the window's corner for the panel's
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
-JUCE 8 comes from GitHub. The engine's tests: `cmake -S tests -B build-tests && cmake --build build-tests &&
+JUCE 8 comes from GitHub. The Mac installer from that build: `packaging/macos/build_pkg.sh` (makes
+`HYDRATE-macOS.pkg`; `INSTALLER_IDENTITY` signs it). The engine's tests: `cmake -S tests -B build-tests && cmake --build build-tests &&
 build-tests/engine_tests`.
 
 ## License
