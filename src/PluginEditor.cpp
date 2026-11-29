@@ -1703,6 +1703,7 @@ struct HydrateEditor::Shade : juce::Component {
 
 HydrateEditor::HydrateEditor(HydrateProcessor &p) : AudioProcessorEditor(&p), proc(p), panel(p)
 {
+    hyui::printScale = 1.25f;            /* (the desktop panel's small print: larger, readable at the window's usual size) */
     addAndMakeVisible(panel);
     panel.setBounds(0, 0, HydratePanel::W, HydratePanel::H);
     shade = std::make_unique<Shade>(*this);
