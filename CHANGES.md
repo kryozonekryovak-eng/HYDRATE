@@ -3,6 +3,12 @@
 The newest first. When the version in CMakeLists.txt goes up and main builds, the release is made by itself with
 the notes of that version from here.
 
+## 1.3.3
+New: a Mac installer. Download HYDRATE-1.3.3-macOS.pkg, double-click it, and the VST3, the AU and the standalone app
+go into the right folders - no Terminal and no xattr step any more. The first time, macOS asks once: System Settings ->
+Privacy & Security -> Open Anyway. Also new: a user guide (docs/guide) - getting started, the panel, patches and
+troubleshooting. Both contributed by Adrian Dantas (github.com/adriandantas) - thank you!
+
 ## 1.3.2
 Easier to read: the panel's legends and the keys' names are a quarter larger.
 

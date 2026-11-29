@@ -32,8 +32,11 @@
 
 ## macOS says the plugin is damaged or cannot be checked
 
-HYDRATE is not signed by Apple. A file downloaded from the internet carries a quarantine flag, and macOS blocks
-unsigned plugins with that flag. Remove the flag once, in the Terminal:
+The easiest way around this: install with `HYDRATE-<version>-macOS.pkg`. Plugins put in place by the installer
+carry no quarantine flag, so macOS loads them as they are.
+
+If you copied the plugins by hand: HYDRATE is not signed by Apple. A file downloaded from the internet carries a
+quarantine flag, and macOS blocks unsigned plugins with that flag. Remove the flag once, in the Terminal:
 
 ```
 xattr -cr ~/Library/Audio/Plug-Ins/VST3/HYDRATE.vst3 ~/Library/Audio/Plug-Ins/Components/HYDRATE.component

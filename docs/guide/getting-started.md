@@ -17,9 +17,9 @@ HYDRATE is an instrument: it needs MIDI notes from a keyboard, from your DAW's p
 
 Take the newest [release](https://github.com/swtdr34mz-afk/HYDRATE/releases/latest):
 
-- `HYDRATE-Windows.zip` for Windows
-- `HYDRATE-macOS.tar.gz` (or `.zip`) for the Mac
-- `HYDRATE-Linux.tar.gz` for Linux
+- `HYDRATE-<version>-Windows.zip` for Windows
+- `HYDRATE-<version>-macOS.pkg` for the Mac: the installer (or the `.tar.gz` / `.zip` to copy the files yourself)
+- `HYDRATE-<version>-Linux.tar.gz` for Linux
 - `HYDRATE-…-mpc-sdk.zip` for the MPC
 
 ## Install
@@ -30,18 +30,26 @@ Take the newest [release](https://github.com/swtdr34mz-afk/HYDRATE/releases/late
 2. Copy the folder `HYDRATE.vst3` to `C:\Program Files\Common Files\VST3\`.
 3. Start your DAW, or let it scan its plugins again (Cubase: *Studio → VST Plug-in Manager → Update*).
 
-**Mac**
+**Mac** (the installer)
+
+1. Double-click `HYDRATE-<version>-macOS.pkg`.
+2. The first time, macOS says it cannot check the installer (it is not signed by Apple): open *System Settings →
+   Privacy & Security*, choose *Open Anyway* next to the .pkg and enter your password.
+3. Follow the steps. Under *Customize* you can leave out the VST3, the AU or the app; you can install for all users
+   or only for you. No Terminal step is needed: the installed plugins load as they are.
+4. Start your DAW, or let it scan its plugins again. Ableton Live needs *Settings → Plug-Ins → Use VST3 Plug-in
+   System Folders* turned on for the VST3.
+
+**Mac** (by hand, from the `.tar.gz`)
 
 1. Unpack the `.tar.gz` (double-click it).
 2. Copy `HYDRATE.vst3` to `~/Library/Audio/Plug-Ins/VST3/` and `HYDRATE.component` to
    `~/Library/Audio/Plug-Ins/Components/`. (In the Finder: *Go → Go to Folder…* and paste the path.)
-3. The plugins are not signed by Apple. Run this once in the Terminal, so that macOS lets your DAW load them:
+3. Run this once in the Terminal, so that macOS lets your DAW load them:
    ```
    xattr -cr ~/Library/Audio/Plug-Ins/VST3/HYDRATE.vst3 ~/Library/Audio/Plug-Ins/Components/HYDRATE.component
    ```
 4. `HYDRATE.app` is the standalone app: put it in *Applications* if you want it.
-5. Start your DAW, or let it scan its plugins again. Ableton Live needs *Settings → Plug-Ins → Use VST3 Plug-in
-   System Folders* turned on for the VST3.
 
 **Linux**
 

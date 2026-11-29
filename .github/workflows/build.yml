@@ -248,7 +248,7 @@ jobs:
         run: |
           v=$(tr -d ' \r\n' < VERSION 2>/dev/null || true)
           [ -n "$v" ] || v=$(sed -n 's/^project([A-Za-z0-9_]* VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt | head -1)
-          for f in *-Windows.zip *-macOS.zip *-macOS.tar.gz *-Linux.tar.gz; do
+          for f in *-Windows.zip *-macOS.zip *-macOS.tar.gz *-macOS.pkg *-Linux.tar.gz; do
             [ -e "$f" ] || continue
             case "$f" in *-"$v"-*) continue ;; esac
             mv -v "$f" "${f%-*}-$v-${f##*-}"
