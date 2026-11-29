@@ -554,7 +554,7 @@ void drawButton(juce::Graphics &g, juce::Rectangle<float> r, const juce::String 
     }
     if (text.isNotEmpty()) {
         Colour tc = on ? lit : (kind == Lit::orange ? col::orangeDim : (dimLegend ? Colour(0xff8a8a8e) : col::legend));
-        g.setFont(font(Face::heavy, textSize));
+        g.setFont(font(Face::heavy, printSize(textSize)));
         if (on) {
             g.setColour(tc.withAlpha(0.3f));
             for (int k = 0; k < 4; k++)
@@ -581,9 +581,9 @@ void drawLed(juce::Graphics &g, juce::Point<float> c, float r, float level, juce
 }
 void drawLegend(juce::Graphics &g, const juce::String &t, juce::Rectangle<float> r, float size, juce::Justification j, juce::Colour c)
 {
-    g.setFont(font(Face::bold, size));
+    g.setFont(font(Face::bold, printSize(size)));
     g.setColour(c);
-    g.drawFittedText(t, r.toNearestInt(), j, 2, 0.85f);
+    g.drawFittedText(t, r.expanded(0.0f, 2.0f).toNearestInt(), j, 2, 0.75f);
 }
 void drawTag(juce::Graphics &g, juce::Rectangle<float> r)
 {

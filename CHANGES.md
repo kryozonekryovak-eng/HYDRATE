@@ -3,6 +3,9 @@
 The newest first. When the version in CMakeLists.txt goes up and main builds, the release is made by itself with
 the notes of that version from here.
 
+## 1.3.2
+Easier to read: the panel's legends and the keys' names are a quarter larger.
+
 ## 1.3.1
 New: section zoom. Click a section's name (SETUP, MAIN SYSTEMS, MASTER CONTROL, ARPEGGIATOR, FILTER CONTROLS,
 MODULE SELECT) and that section fills the window, sharp and fully playable - great on small screens and laptops.

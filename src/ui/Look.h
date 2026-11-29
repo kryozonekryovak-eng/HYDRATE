@@ -47,6 +47,10 @@ void drawKnobPointer(juce::Graphics &, juce::Rectangle<float> r, float pos);
 void drawLedRing(juce::Graphics &, juce::Point<float> c, float radius, float pos, bool bipolar, bool active);
 /* a button: black, its legend lit (white, orange or blue) when on */
 enum class Lit { white, orange, blue };
+/* the print's size: the desktop panel prints its small legends and its keys' names larger than set, readable at the
+ * window's usual size; the MPC skin's pictures keep 1 */
+inline float printScale = 1.0f;
+inline float printSize(float s) { return s < 14.0f ? juce::jmin(14.0f, s * printScale) : s; }
 void drawButton(juce::Graphics &, juce::Rectangle<float> r, const juce::String &text, bool on, bool down, Lit kind,
                 float textSize = 10.0f, bool dimLegend = true);
 void drawLed(juce::Graphics &, juce::Point<float> c, float r, float level, juce::Colour colour);
