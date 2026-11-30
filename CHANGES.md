@@ -3,6 +3,10 @@
 The newest first. When the version in CMakeLists.txt goes up and main builds, the release is made by itself with
 the notes of that version from here.
 
+## 1.4.2
+<!-- no-announce -->
+Fix: the phone remote connects at once - a phone browser's spare connections no longer hold it up, so no more scanning the QR code twice. The PHONE panel now says that Windows and the phone each ask once about network access.
+
 ## 1.4.1
 Fix: the Compressor in PRE-FX / POST-FX. Picking it as the FX type now starts it from proper settings (4:1, -18 dB, 10 ms / 120 ms, side chain off, fully wet). Before, it took over the values the previous effect had left, which turned it into a BPM-synced ducker with +6 dB - the pumping, scuffed sound. The same now holds for every FX type you pick, on the MPC too. The compressor's Output also shows in dB now.
 
