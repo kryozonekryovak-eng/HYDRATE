@@ -823,6 +823,14 @@ juce::AudioProcessorParameter *Panel::hostParamFor(const Ctl &c)
     return nullptr;
 }
 
+swtd::Found Panel::tipAt(juce::Point<float> p)
+{
+    swtd::Found f;
+    int i = ctlAt(p);
+    if (i >= 0) { f.param = hostParamFor(ctls[(size_t)i]); f.label = ctls[(size_t)i].label; }
+    return f;
+}
+
 /* right click: the host's menu for that parameter (MIDI Learn, automation ...); never a change of value */
 bool Panel::hostMenu(const juce::MouseEvent &ev)
 {
@@ -1728,6 +1736,14 @@ HydrateEditor::HydrateEditor(HydrateProcessor &p) : AudioProcessorEditor(&p), pr
     s = juce::jlimit(0.4, fit, s);
     sized = true;
     setSize((int)std::lround(W * s), (int)std::lround(H * s));
+    addAndMakeVisible(help);
+    help.place(0.157f, 0.105f, 0.013f);
+    tips.setFinder([this](juce::Component &c, juce::Point<int> pt) -> swtd::Found {
+        juce::ignoreUnused(c, pt);
+        swtd::Found f;
+        if (&c == &panel) f = panel.tipAt(pt.toFloat());
+        return f;
+    });
 }
 HydrateEditor::~HydrateEditor()
 {
@@ -1808,6 +1824,7 @@ bool HydrateEditor::keyPressed(const juce::KeyPress &k)
 
 void HydrateEditor::resized()
 {
+    help.place(0.157f, 0.105f, 0.013f);
     float s = (float)getWidth() / (float)HydratePanel::W;
     shade->setBounds(getLocalBounds());
     if (anim.isTimerRunning()) {                         /* (the window changed mid-animation: straight there) */
