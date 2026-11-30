@@ -12,12 +12,14 @@
  * With the mouse: drag a knob up and down (Shift: fine), the wheel turns it, a double-click sets it to its default;
  * a click on a display field opens its list (waves, sources, destinations, types). */
 #pragma once
+#include "TipsText.h"
 #include "PluginProcessor.h"
 #include "ui/Look.h"
 
 class HydratePanel : public juce::Component, private juce::Timer
 {
 public:
+    swtd::Found tipAt(juce::Point<float> p);      /* (tooltips: the control there, SwtdHelp.h) */
     static constexpr int W = 1524, H = 1060;
     explicit HydratePanel(HydrateProcessor &);
     ~HydratePanel() override;
@@ -153,5 +155,8 @@ private:
         explicit Anim(HydrateEditor &e) : ed(e) {}
         void timerCallback() override { ed.animate(); }
     } anim{*this};
+    /* tooltips (the control under the mouse: its name and the manual's line) and the ? button (SwtdHelp.h) */
+    swtd::Tips tips { this, "hydrate", kTips };
+    swtd::HelpButton help { "hydrate" };
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(HydrateEditor)
 };
