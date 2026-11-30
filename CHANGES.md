@@ -3,6 +3,9 @@
 The newest first. When the version in CMakeLists.txt goes up and main builds, the release is made by itself with
 the notes of that version from here.
 
+## 1.5.0
+New: TOOLTIPS. Hold the mouse over any knob, fader or button: its name and one line on what it does (the same words as in the new manual). New: the ? button: it opens the manual, and switches the tooltips off and on again (for all swtdr34mz plugins at once).
+
 ## 1.4.1
 Fix: the Compressor in PRE-FX / POST-FX. Picking it as the FX type now starts it from proper settings (4:1, -18 dB, 10 ms / 120 ms, side chain off, fully wet). Before, it took over the values the previous effect had left, which turned it into a BPM-synced ducker with +6 dB - the pumping, scuffed sound. The same now holds for every FX type you pick, on the MPC too. The compressor's Output also shows in dB now.
 

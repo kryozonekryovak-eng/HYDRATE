@@ -29,6 +29,8 @@ macOS 10.13 or newer, Apple Silicon and Intel. With the installer (recommended, 
 2. The installer is not signed by Apple. If the Mac says it cannot check the file: click *Done*, open
    *System Settings → Privacy & Security*, choose *Open Anyway* next to the .pkg and enter your password.
    (Up to macOS 14, a right-click on the file → *Open* is enough.)
+
+- **Tooltips:** hold the mouse over a control: its name and one line on what it does. The **?** opens the manual and switches the tooltips off and on (for all swtdr34mz plugins).
 3. Follow the steps. As the destination, choose *Install for all users of this computer* or *Install for me only*;
    under *Customize* you can leave out the VST3, the AU or the app.
 4. Restart your DAW or let it scan its plugins again. HYDRATE is under the instruments, maker swtdr34mz. In Ableton
