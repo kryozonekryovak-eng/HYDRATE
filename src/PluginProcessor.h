@@ -9,6 +9,7 @@
 #include <atomic>
 #include "Engine.h"
 #include "Presets.h"
+#include "SwtdRemote.h"
 
 class HydrateProcessor : public juce::AudioProcessor
 {
@@ -120,6 +121,13 @@ private:
     static juce::AudioProcessorValueTreeState::ParameterLayout createLayout();
     static void patchToXml(const hy::Patch &p, juce::XmlElement &x);
     static bool patchFromXml(const juce::XmlElement &x, hy::Patch &p);
+
+public:
+    /* the phone remote (swtd-remote/): the main controls from a phone on the Wi-Fi */
+    swtd::remote::Remote remote{"HYDRATE", juce::Colour(0xff38d6c8), this};
+
+private:
+    void setupRemote();
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(HydrateProcessor)
 };

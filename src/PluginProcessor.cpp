@@ -65,7 +65,43 @@ HydrateProcessor::HydrateProcessor()
     loadUserPatches();
     live = factory(0);
     applyPatch(live, true);
+    setupRemote();
 }
+
+/* the phone remote: the eight macros and their buttons, the filters, the envelopes, the effects, arp and glide, the
+ * patches (< >) and PANIC */
+void HydrateProcessor::setupRemote()
+{
+    using K = swtd::remote::Kind;
+    for (int m = 1; m <= 8; m++)
+        remote.addParam("macro" + juce::String(m), "Macro " + juce::String(m), "MACROS");
+    for (int m = 1; m <= 8; m++)
+        remote.addParam("macro" + juce::String(m) + "_btn", "Button " + juce::String(m), "BUTTONS", K::toggle);
+    for (auto [id, label] : {std::pair{"f1_cutoff", "F1 Cutoff"}, {"f1_reso", "F1 Reso"}, {"f1_env1", "F1 Env"}, {"f1_drive", "F1 Drive"},
+                             {"f2_cutoff", "F2 Cutoff"}, {"f2_reso", "F2 Reso"}, {"f2_morph", "F2 Morph"}, {"amp_level", "Level"}})
+        remote.addParam(id, label, "FILTER");
+    for (auto [id, label] : {std::pair{"env1_attack", "E1 Attack"}, {"env1_decay", "E1 Decay"}, {"env1_sustain", "E1 Sustain"}, {"env1_release", "E1 Release"},
+                             {"env2_attack", "Amp Attack"}, {"env2_decay", "Amp Decay"}, {"env2_sustain", "Amp Sustain"}, {"env2_release", "Amp Release"}})
+        remote.addParam(id, label, "ENVELOPES");
+    for (auto [id, label] : {std::pair{"dly_drywet", "Delay"}, {"dly_feedback", "Feedback"}, {"rev_drywet", "Reverb"}, {"rev_time", "Rev Time"},
+                             {"detune", "Detune"}, {"stereowidth", "Width"}})
+        remote.addParam(id, label, "FX");
+    remote.addParam("arp_on", "Arp", "PERFORM", K::toggle);
+    remote.addParam("arp_latch", "Latch", "PERFORM", K::toggle);
+    remote.addParam("glide", "Glide", "PERFORM", K::toggle);
+    remote.addParam("arp_mode", "Arp Mode", "PERFORM", K::choice);
+    remote.addParam("arp_division", "Division", "PERFORM", K::choice);
+    remote.addParam("glide_time", "Glide Time", "PERFORM");
+    remote.addAction("panic", "Panic", "PERFORM", [this] { panicNow(); }, K::pad);
+    remote.setPresetHooks([this](int d) {
+                              const int n = programCount();
+                              if (n > 0)
+                                  setCurrentProgram((juce::jlimit(0, n - 1, program) + d + n) % n);
+                          },
+                          [this] { return patchName(); });
+    remote.start();
+}
+
 
 float HydrateProcessor::value(int p) const { return raw[p]->load(std::memory_order_relaxed); }
 void HydrateProcessor::setValue(int p, float v)

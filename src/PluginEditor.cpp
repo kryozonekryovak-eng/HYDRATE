@@ -703,6 +703,9 @@ void Panel::build()
         page = (page + 1) % pages();
         repaint();
     }, [] { return false; }, Lit::white, 14.0f);
+    /* PHONE: the phone remote's QR code (lit while the remote is on) */
+    button({rx, 342, 46, 34}, "PHONE", [this, rx] { proc.remote.showPanel(*this, juce::Rectangle<float>(rx, 342, 46, 34).toNearestInt()); },
+           [this] { return proc.remote.isEnabled(); }, Lit::blue, 10.0f);
     button({rx, 404, 46, 40}, "MACRO\nASSIGN", [this] {
         macroSel = -1;
         open(M_MACRO);
