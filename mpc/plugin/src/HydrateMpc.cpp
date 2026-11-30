@@ -15,6 +15,7 @@
 #include "Engine.h"
 #include "Presets.h"
 #include "hydrate_mpc_params.h"
+#include "Fx.h"
 
 #include <atomic>
 #include <cmath>
@@ -82,6 +83,28 @@ public:
     {
         if (index == kInit && plain > 0.5f && !busy)
             initRequest.store(true);
+        /* a pre- or post-FX type picked: the new effect starts from its own template (a program or a saved state sets
+           the six values right after the type, so theirs win) */
+        for (int f = 0; f < 2; f++) {
+            if (index != M(pFx(f, FX_TYPE)))
+                continue;
+            int t = (int)std::lround(toEngine(pFx(f, FX_TYPE), plain));
+            if (t == lastFxType[f])
+                return;
+            lastFxType[f] = t;
+            if (busy || t == FX_BYPASS)
+                return;
+            float p6[6], wet = -1.0f;
+            fxPreset(t, 0, p6, wet);
+            busy = true;
+            set(M(pFx(f, FX_PRESET)), toPlain(pFx(f, FX_PRESET), 0.0f));
+            for (int k = 0; k < 6; k++)
+                set(M(pFx(f, FX_P1 + k)), toPlain(pFx(f, FX_P1 + k), p6[k]));
+            if (wet >= 0.0f)
+                set(M(pFx(f, FX_WET)), toPlain(pFx(f, FX_WET), wet));
+            busy = false;
+            fxNotify.store(true);
+        }
     }
 
     void prepare(double sampleRate, int) override
@@ -115,6 +138,10 @@ public:
                 stepsDirty = true;
             }
         }
+        if (fxNotify.exchange(false))
+            for (int f = 0; f < 2; f++)
+                for (int k = FX_PRESET; k <= FX_WET; k++)
+                    notifyHostParameterChanged(M(pFx(f, k)));
         if (initRequest.exchange(false)) {
             Patch init;
             patchInit(init);
@@ -256,7 +283,8 @@ private:
     float gain = 0.0f;
     int lastProgram = 0;
     bool busy = false, stepsDirty = true;
-    std::atomic<bool> initRequest{false}, stagedReady{false};
+    std::atomic<bool> initRequest{false}, stagedReady{false}, fxNotify{false};
+    int lastFxType[2] = {-1, -1};
 };
 
 } // namespace
