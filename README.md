@@ -153,6 +153,7 @@ name again brings the whole panel back. Drag the window's corner for the panel's
 (same Wi-Fi). The phone gets the eight macros and their buttons, both filters, envelopes 1 and 2, delay and reverb,
 detune and width, arp on / latch / mode / division, glide, PANIC and the patches (< >). Nothing to install; *New link*
 makes old codes stop working. Windows may ask once about network access: allow it for private networks.
+**EDIT** on the phone makes it your own page: hide controls, add any other control of the plugin, move and rename them, pick knob / fader / list and make your own tabs (saved on this computer; **DEFAULT** brings the original back).
 
 ## Building
 
