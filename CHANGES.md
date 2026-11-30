@@ -3,6 +3,9 @@
 The newest first. When the version in CMakeLists.txt goes up and main builds, the release is made by itself with
 the notes of that version from here.
 
+## 1.4.1
+Fix: the Compressor in PRE-FX / POST-FX. Picking it as the FX type now starts it from proper settings (4:1, -18 dB, 10 ms / 120 ms, side chain off, fully wet). Before, it took over the values the previous effect had left, which turned it into a BPM-synced ducker with +6 dB - the pumping, scuffed sound. The same now holds for every FX type you pick, on the MPC too. The compressor's Output also shows in dB now.
+
 ## 1.4.0
 New: PHONE REMOTE. Click PHONE beside the display (above MACRO ASSIGN), switch it on and scan the QR code with your phone (same Wi-Fi). The phone gets the eight macros and their buttons, both filters, envelopes 1 and 2, delay and reverb, arp and glide, PANIC and the patches - nothing to install. Windows may ask once about network access: allow it for private networks.
 New: your own phone page: tap EDIT on the phone to choose what is on it - hide controls, add any other control of the plugin, move and rename them, pick knob, fader or list and make your own tabs. Saved on this computer; DEFAULT brings the original page back.

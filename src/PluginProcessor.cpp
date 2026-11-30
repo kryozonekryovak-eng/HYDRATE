@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 swtdr34mz (HYDRATE) */
 #include "PluginProcessor.h"
+#include "Fx.h"
 #include "PluginEditor.h"
 
 using namespace hy;
@@ -104,17 +105,41 @@ void HydrateProcessor::setupRemote()
 
 
 float HydrateProcessor::value(int p) const { return raw[p]->load(std::memory_order_relaxed); }
+/* a pre- or post-FX type picked on the panel: the new effect starts from its own template (its first preset), not from
+ * the six values the previous effect left behind (before, a Compressor picked after Bypass came up as a BPM ducker at
+ * +6 dB) */
+void HydrateProcessor::fxTypePicked(int p, float before)
+{
+    for (int f = 0; f < 2; f++) {
+        if (p != pFx(f, FX_TYPE))
+            continue;
+        int t = (int)std::lround(value(p));
+        if (t == (int)std::lround(before) || t == FX_BYPASS)
+            return;
+        float p6[6], wet = -1.0f;
+        fxPreset(t, 0, p6, wet);
+        setValue(pFx(f, FX_PRESET), 0.0f);
+        for (int k = 0; k < 6; k++)
+            setValue(pFx(f, FX_P1 + k), p6[k]);
+        if (wet >= 0.0f)
+            setValue(pFx(f, FX_WET), wet);
+    }
+}
 void HydrateProcessor::setValue(int p, float v)
 {
     auto *q = prm[p];
+    float before = value(p);
     q->beginChangeGesture();
     q->setValueNotifyingHost(q->convertTo0to1(juce::jlimit(pdef(p).lo, pdef(p).hi, v)));
     q->endChangeGesture();
+    fxTypePicked(p, before);
 }
 void HydrateProcessor::setValueInGesture(int p, float v)
 {
     auto *q = prm[p];
+    float before = value(p);
     q->setValueNotifyingHost(q->convertTo0to1(juce::jlimit(pdef(p).lo, pdef(p).hi, v)));
+    fxTypePicked(p, before);
 }
 float HydrateProcessor::stepValue(int l, int s) const
 {

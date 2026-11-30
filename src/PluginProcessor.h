@@ -51,6 +51,7 @@ public:
     void beginEdit(int p) { prm[p]->beginChangeGesture(); }
     void endEdit(int p) { prm[p]->endChangeGesture(); }
     void setValueInGesture(int p, float v);
+    void fxTypePicked(int p, float before);   /* (a new FX type: its template) */
     /* the step LFOs' steps (in the patch, not host parameters) */
     float stepValue(int lfo, int s) const;
     void setStep(int lfo, int s, float v);

@@ -8,6 +8,7 @@
 #include "PluginEditor.h"
 #include "Presets.h"
 #include "Params.h"
+#include "Fx.h"
 
 int main(int argc, char **argv)
 {
@@ -31,6 +32,31 @@ int main(int argc, char **argv)
         bool ok = std::fabs(got - 0.9) < 0.01 && std::fabs(got2 - 0.7) < 0.01;
         std::printf(ok ? "size test passed\n" : "size test FAILED\n");
         return ok ? 0 : 1;
+    }
+    if (out == "--fxtest") {                 /* a new FX type picked: its template, not the old values */
+        HydrateProcessor a;
+        int bad = 0;
+        for (int f = 0; f < 2; f++) {
+            a.setValue(hy::pFx(f, hy::FX_TYPE), (float)hy::FX_CHORUS);
+            a.setValue(hy::pFx(f, hy::FX_P1 + 5), 0.9f);
+            a.setValue(hy::pFx(f, hy::FX_TYPE), (float)hy::FX_COMP);
+            char t[48];
+            for (int k = 0; k < 6; k++) {
+                hy::fxParamText(hy::FX_COMP, k, a.value(hy::pFx(f, hy::FX_P1 + k)), t, sizeof t);
+                std::printf("%s %s=%s ", f ? "post" : "pre", hy::fxParamName(hy::FX_COMP, k), t);
+            }
+            std::printf("wet=%.0f\n", a.value(hy::pFx(f, hy::FX_WET)));
+            if (hy::fxValue(hy::FX_COMP, 5, a.value(hy::pFx(f, hy::FX_P1 + 5))) > 0.5f || std::fabs(a.value(hy::pFx(f, hy::FX_WET)) - 100.0f) > 0.5f)
+                bad++;
+        }
+        /* a patch that brings its own compressor keeps its values */
+        auto pt = a.currentPatch();
+        pt.v[hy::pFx(1, hy::FX_TYPE)] = (float)hy::FX_COMP;
+        pt.v[hy::pFx(1, hy::FX_P1 + 1)] = 0.123f;
+        a.loadPatch(pt);
+        if (std::fabs(a.value(hy::pFx(1, hy::FX_P1 + 1)) - 0.123f) > 1e-3f) { std::printf("patch values lost\n"); bad++; }
+        std::printf(bad ? "fx test FAILED\n" : "fx test passed\n");
+        return bad ? 1 : 0;
     }
     if (out == "--patchtest") {
         int bad = 0;

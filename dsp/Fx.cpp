@@ -71,7 +71,7 @@ void fxParamText(int t, int k, float n, char *o, int len)
     case FK_CHOICE: std::snprintf(o, (size_t)len, "%s", p.ch[(int)v]); break;
     case FK_MS: std::snprintf(o, (size_t)len, "%.0f ms", v); break;
     case FK_RATIO: std::snprintf(o, (size_t)len, "%.1f:1", v); break;
-    case FK_INT: std::snprintf(o, (size_t)len, "%+d", (int)v); if (k == 4 && t == FX_COMP) std::snprintf(o, (size_t)len, "%d", (int)v); if ((t == FX_ROTARY && k < 4 && k > 1) || (t == FX_PHASER && k > 1) || t == FX_TREMOLO) std::snprintf(o, (size_t)len, "%d", (int)v); break;
+    case FK_INT: std::snprintf(o, (size_t)len, "%+d", (int)v); if (k == 4 && t == FX_COMP) { if (v < 1.0f) std::snprintf(o, (size_t)len, "-inf dB"); else std::snprintf(o, (size_t)len, "%+.1f dB", 20.0f * std::log10(v / 128.0f)); } if ((t == FX_ROTARY && k < 4 && k > 1) || (t == FX_PHASER && k > 1) || t == FX_TREMOLO) std::snprintf(o, (size_t)len, "%d", (int)v); break;
     default: std::snprintf(o, (size_t)len, "%.1f", v); break;
     }
 }
