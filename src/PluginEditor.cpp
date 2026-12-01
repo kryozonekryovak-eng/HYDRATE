@@ -1659,7 +1659,7 @@ void Panel::paint(juce::Graphics &g)
         g.setColour(col::title);
         g.drawText(filterSel ? "FILTER 2" : "FILTER 1", R_FDISP.reduced(12, 0), Justification::centredLeft);
         g.setColour(col::oled);
-        g.drawFittedText(juce::String(ty) + "   CUT " + cv + "   RES " + rv, R_FDISP.reduced(12, 0).withTrimmedLeft(96).toNearestInt(),
+        g.drawFittedText(juce::String(ty) + "   CUT " + juce::String(cv) + "   RES " + juce::String(rv), R_FDISP.reduced(12, 0).withTrimmedLeft(96).toNearestInt(),
                          Justification::centredRight, 1, 0.6f);
     }
     /* the macros' names, the arp's stepped settings */
