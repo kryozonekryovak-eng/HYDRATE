@@ -3,6 +3,10 @@
 The newest first. When the version in CMakeLists.txt goes up and main builds, the release is made by itself with
 the notes of that version from here.
 
+## 1.5.3
+<!-- no-announce -->
+- New names, same sounds: the mutant mode PW-Wobb and the presets Durst Dawn, Durst Strings, Unison Durst, Bit Durst.
+
 ## 1.5.2
 - Larger print on the panel: knob and section legends, the arpeggiator's lists and the displays are easier to read, also on a 1080p screen.
 

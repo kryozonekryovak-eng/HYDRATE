@@ -7,7 +7,7 @@
  *               Warm Mode, Snap, Glide (Glide, Glissando; curve, legato), mod-wheel Vibrato, scales and Key Lock,
  *               Sustain / Sostenuto / Mod Only pedal, VoiceMod (a value per voice)
  *   oscillators three, 219 waves each (osc 1 and 2: WaveScan through a list of eight), BitRedux, Keytrack
- *   mutants     two in series after osc 1 and after osc 2: FM-Lin, WavStack, OSC Sync, PW-Orig, PW-Sqeez, PW-ASM
+ *   mutants     two in series after osc 1 and after osc 2: FM-Lin, WavStack, OSC Sync, PW-Orig, PW-Sqeez, PW-Wobb
  *               (eight Warp points), Harmonic, PhazDiff. They work on the wave itself (its phase): a Mutant reads the
  *               stage before it at the phase it wants, so FM, sync and the PWMs stay clean (and Dry/Wet blends them)
  *   ring-noise  a ring modulator (two sources of eight, Depth), noise in seven colours

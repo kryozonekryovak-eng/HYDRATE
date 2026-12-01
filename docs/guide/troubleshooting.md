@@ -63,7 +63,7 @@ and let the DAW scan again.
 - Is the track's input set to your MIDI keyboard, and is the track armed or monitored (depending on the DAW)?
 - Is MASTER VOLUME turned up?
 - Is LOW SPLIT on? The keys below the split play only the bass voice.
-- Try another patch, for example 001 *Hydra Dawn*: a patch of your own may have a level or a filter at zero.
+- Try another patch, for example 001 *Durst Dawn*: a patch of your own may have a level or a filter at zero.
 - Standalone app: check the audio and MIDI devices in its *Options*.
 
 ## A note hangs
