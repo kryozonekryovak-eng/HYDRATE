@@ -2,11 +2,13 @@
  * Copyright (C) 2026 swtdr34mz (HYDRATE) */
 /* HYDRATE's engine tests, without JUCE: every filter type, every Mutant mode, every effect, the arp's modes, the
  * voice modes, 8 and 16 voices, random patches (nothing may go NaN, blow up or stay silent where it should sound),
- * the factory patches at three rates, and the CPU of a heavy patch. */
+ * the factory patches at three rates, the stereo balance (BALANCE), and the CPU of a heavy patch. */
 #include "Engine.h"
 #include "Presets.h"
 #include <chrono>
 #include <cstdio>
+#include <cstring>
+#include <cmath>
 #include <cstdlib>
 #include <vector>
 
@@ -62,6 +64,33 @@ static Res chord(Patch &p, float sr = 48000.0f, int voices = 8, float secs = 0.8
     r.finite = r.finite && t.finite;
     r.peak = std::max(r.peak, t.peak);
     return r;
+}
+
+/* BALANCE: left against right (dB, + = left louder) over a run of single notes and triads, the effects off */
+static double balance(Patch p)
+{
+    p.v[P_DL_WET] = 0; p.v[P_RV_WET] = 0; p.v[P_PREFX + FX_WET] = 0; p.v[P_POSTFX + FX_WET] = 0;
+    Engine e;
+    e.prepare(48000);
+    e.setPatch(p);
+    std::vector<float> L(256), R(256);
+    double l = 0, r = 0;
+    auto run = [&](int f) {
+        for (int d = 0; d < f; d += 256) {
+            e.render(L.data(), R.data(), 256);
+            for (int i = 0; i < 256; i++) { l += (double)L[(size_t)i] * L[(size_t)i]; r += (double)R[(size_t)i] * R[(size_t)i]; }
+        }
+    };
+    const int notes[8] = {60, 62, 64, 65, 67, 69, 71, 72};
+    for (int n : notes) { e.noteOn(n, 0.8f); run(12000); e.noteOff(n); run(4800); }
+    for (int k = 0; k < 6; k++) {
+        int b = 48 + 2 * k;
+        e.noteOn(b, 0.8f); e.noteOn(b + 4, 0.8f); e.noteOn(b + 7, 0.8f);
+        run(24000);
+        e.noteOff(b); e.noteOff(b + 4); e.noteOff(b + 7);
+        run(4800);
+    }
+    return 10.0 * std::log10((l + 1e-12) / (r + 1e-12));
 }
 
 int main()
@@ -248,6 +277,22 @@ int main()
         p.v[P_RV_FREEZE] = 0;
         Res r = chord(p, 44100, 16, 0.5f);
         CHECK(r.finite && r.peak < 30.0f, "random patch %d: peak %.3f finite %d", k, r.peak, (int)r.finite);
+    }
+    /* BALANCE: a pad doesn't lean or wander to one side - every factory patch, and Init Saw at full WIDTH in each
+     * STEREO MODE (Surf Static's noise wanders on purpose) */
+    for (int i = 0; i < factoryCount(); i++) {
+        Patch p = factory(i);
+        if (std::strcmp(p.name, "Surf Static") == 0)
+            continue;
+        double b = balance(p);
+        CHECK(std::fabs(b) < 0.75, "balance: %s leans %+.2f dB (+ left)", p.name, b);
+        if (std::strcmp(p.name, "Init Saw") == 0)
+            for (int m = 0; m < 3; m++) {
+                p.v[P_VO_STMODE] = (float)m;
+                p.v[P_VO_WIDTH] = 127;
+                double bm = balance(p);
+                CHECK(std::fabs(bm) < (m == SM_RANDOM ? 1.5 : 0.5), "balance: Init Saw, stereo mode %d, full width: %+.2f dB", m, bm);
+            }
     }
     /* the factory patches at three rates */
     for (int i = 0; i < NFACTORY; i++)
