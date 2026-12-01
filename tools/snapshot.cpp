@@ -9,6 +9,7 @@
 #include "Presets.h"
 #include "Params.h"
 #include "Fx.h"
+#include "TipsText.h"
 
 int main(int argc, char **argv)
 {
@@ -134,8 +135,8 @@ int main(int argc, char **argv)
             return juce::MouseEvent(src, at, m, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, panel, panel, now, p, now, clicks, dragged);
         };
         /* volume, spread, 8/16 voices, ECO, HOST SYNC, arp ON, LOW SPLIT, a master control knob, the arp knobs */
-        std::vector<juce::Point<float>> pts = {{134, 268}, {134, 172}, {85, 408}, {183, 408}, {85, 472}, {85, 536},
-                                               {1094, 464}, {382, 556}, {1094, 118}, {1208, 330}};
+        std::vector<juce::Point<float>> pts = {{1458, 98}, {1370, 98}, {946, 86}, {946, 126}, {1048, 86}, {1150, 86},
+                                               {1192, 568}, {1258, 86}, {390, 572}, {1192, 304}, {1278, 434}, {720, 886}};
         auto sc = (float)panel->getWidth() / (float)HydratePanel::W;
         int bad = 0;
         auto right = juce::ModifierKeys(juce::ModifierKeys::rightButtonModifier);
@@ -152,7 +153,7 @@ int main(int argc, char **argv)
             }
         }
         auto before = values();                  /* and a left click on 16 VOICES does change it */
-        juce::Point<float> p(183 * sc, 408 * sc);
+        juce::Point<float> p(946 * sc, 126 * sc);
         panel->mouseDown(ev(p, juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier), 1, false, p));
         panel->mouseUp(ev(p, juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier), 1, false, p));
         if (values() == before) {
@@ -162,7 +163,7 @@ int main(int argc, char **argv)
         for (int k = 0; k < 3; k++) {            /* RANDOM: every press a new, audible sound */
             auto name = proc.patchName();
             auto vals = values();
-            juce::Point<float> rp(435 * sc, 456 * sc);
+            juce::Point<float> rp(833 * sc, 158 * sc);
             panel->mouseDown(ev(rp, juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier), 1, false, rp));
             panel->mouseUp(ev(rp, juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier), 1, false, rp));
             juce::AudioBuffer<float> buf(2, 512);
@@ -188,10 +189,34 @@ int main(int argc, char **argv)
         ed.reset();
         return bad ? 1 : 0;
     }
+    if (std::getenv("TIPALL")) {                         /* every control's tooltip line (the manual's words) */
+        auto *panel = dynamic_cast<HydratePanel *>(ed->getChildComponent(0));
+        swtd::Tips t(nullptr, "hydrate", kTips);
+        juce::StringArray seen; int none = 0;
+        for (int y = 0; y < HydratePanel::H; y += 3)
+            for (int x = 0; x < HydratePanel::W; x += 3) {
+                auto f = panel->tipAt({(float)x, (float)y});
+                if (f.label.isEmpty() && f.param == nullptr) continue;
+                juce::String key = f.label + "|" + juce::String((juce::pointer_sized_int)f.param);
+                if (seen.contains(key)) continue;
+                seen.add(key);
+                juce::String full = f.param ? f.param->getName(64).trim() : juce::String();      /* (as Tips::getTipFor) */
+                juce::String name = (f.label.isNotEmpty() ? f.label : full).replaceCharacters("\n", " ").trim();
+                auto line = t.describe(name);
+                if (line.isEmpty() && full.isNotEmpty()) line = t.describe(full);
+                if (line.isEmpty()) line = swtd::Tips::generic(name);
+                if (line.isEmpty() && full.isNotEmpty()) line = swtd::Tips::generic(full);
+                if (line.isEmpty()) none++;
+                std::printf("%4d,%4d  %-24s %s\n", x, y, name.toRawUTF8(), line.isEmpty() ? "(none)" : line.toRawUTF8());
+            }
+        std::printf("%d controls, %d without a line\n", seen.size(), none);
+        ed.reset();
+        return 0;
+    }
     if (argc > 4)
         if (auto *panel = dynamic_cast<HydratePanel *>(ed->getChildComponent(0)))
             panel->open((HydratePanel::Module)std::atoi(argv[4]), argc > 5 ? std::atoi(argv[5]) : 0);
-    if (auto *z = std::getenv("HYDRATE_ZOOM"))           /* the section zoom: HYDRATE_ZOOM=<section 0..5> */
+    if (auto *z = std::getenv("HYDRATE_ZOOM"))           /* the section zoom: HYDRATE_ZOOM=<section 0..6> */
         if (auto *he = dynamic_cast<HydrateEditor *>(ed.get())) {
             int sec = std::atoi(z);
             auto tab = HydratePanel::sectionTab(sec).getCentre();

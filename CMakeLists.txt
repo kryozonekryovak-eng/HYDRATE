@@ -13,7 +13,7 @@ if(MSVC)
     set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 endif()
 
-project(HYDRATE VERSION 1.5.4 LANGUAGES C CXX)
+project(HYDRATE VERSION 2.0.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -41,7 +41,7 @@ if(HYDRATE_PLUGIN)
         list(APPEND HYDRATE_FORMATS LV2)
     endif()
     juce_add_plugin(Hydrate
-        PRODUCT_NAME "HYDRATE"
+        PRODUCT_NAME "DURST"
         COMPANY_NAME "swtdr34mz"
         BUNDLE_ID "com.swtdr34mz.hydrate"
         LV2URI "https://github.com/swtdr34mz-afk/HYDRATE"

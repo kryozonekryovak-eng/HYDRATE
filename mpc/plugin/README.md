@@ -1,6 +1,6 @@
-# HYDRATE for the MPC
+# DURST for the MPC
 
-The HYDRATE synth as a plugin for Akai MPC standalone hardware: the same engine as the HYDRATE VST3, built with Akai's
+The DURST synth as a plugin for Akai MPC standalone hardware: the same engine as the DURST VST3, built with Akai's
 MPC Plugin SDK. A wave-morphing polysynth in the spirit of the ASM Hydrasynth: three oscillators with 219 waves and
 WaveScan, four Mutants, ring mod and noise, two filters, five envelopes, five LFOs, a 32-slot mod matrix, eight
 macros, arp with phrases, effects, delay and reverb. 8 or 16 voices.
@@ -11,10 +11,10 @@ Unofficial: not made, endorsed or supported by Ashun Sound Machines.
 
 1. MPC OS **3.10.1 oder neuer**. Auf der MPC: **Preferences → Enhancements (Beta) → Enable Enhancements** und
    **External Plugin Support** einschalten.
-2. Den Ordner **`swtdr34mz - VST - HYDRATE`** (aus dem Download `HYDRATE-…-mpc-sdk.zip`) auf einen USB-Stick, eine
+2. Den Ordner **`swtdr34mz - VST - DURST`** (aus dem Download `DURST-…-mpc-sdk.zip`) auf einen USB-Stick, eine
    SD-Karte oder das interne Laufwerk der MPC kopieren, in einen Ordner namens **`VST2 Plugins`** ganz oben auf dem
-   Laufwerk: `VST2 Plugins/swtdr34mz - VST - HYDRATE/`.
-3. Die MPC neu starten. HYDRATE steht dann im Plugin-Browser unter **External Plugins**.
+   Laufwerk: `VST2 Plugins/swtdr34mz - VST - DURST/`.
+3. Die MPC neu starten. DURST steht dann im Plugin-Browser unter **External Plugins**.
 
 Die MPC XL, Live III (64 Bit) und die 32-Bit-Geräte (X, X SE, Live, Live II, One, One+, Key 61, Key 37) nehmen
 denselben Ordner; jedes Gerät lädt seine eigene Datei darin.
@@ -34,10 +34,10 @@ Ein Knopf wird mit dem Finger gezogen oder mit seinem Q-Link gedreht; zweimal ti
 (bei einer Auswahl die Liste). Alle anderen Parameter (Mod-Matrix, ENV 3-5, LFO 3-5, Voice …) hat die MPC in ihrer
 Parameterliste; die Werks-Sounds nutzen sie voll.
 
-**VOICES / QUALITY**: 8 Stimmen und ECO sind voreingestellt – HYDRATE rechnet viel. 16 Stimmen oder HIGH nur, wenn
+**VOICES / QUALITY**: 8 Stimmen und ECO sind voreingestellt – DURST rechnet viel. 16 Stimmen oder HIGH nur, wenn
 deine MPC Luft hat.
 
-Die Programme: die 31 Werks-Sounds von HYDRATE.
+Die Programme: die 31 Werks-Sounds von DURST.
 
 ## Licence
 

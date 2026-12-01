@@ -217,7 +217,7 @@ private:
     static mpc::PluginInfo makeInfo()
     {
         mpc::PluginInfo i;
-        i.name = "HYDRATE";
+        i.name = "DURST";
         i.vendor = "swtdr34mz";
         i.uniqueId = MPC_FOURCC('H', 'y', 'd', 'r');
         i.version = 1000;

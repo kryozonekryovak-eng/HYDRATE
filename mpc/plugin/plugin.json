@@ -1,5 +1,5 @@
 {
-  "name": "HYDRATE",
+  "name": "DURST",
   "manufacturer": "swtdr34mz",
   "version": "1.4.1",
   "format": "vst2",
@@ -10,7 +10,7 @@
   "category": "Synth",
   "file32": "VST/hydrate-arm32.so",
   "file64": "VST/hydrate-arm64.so",
-  "description": "HYDRATE: a wave-morphing polysynth in the spirit of the ASM Hydrasynth. Three oscillators with 219 waves and WaveScan, four Mutants (FM-Linear, Wavestack, Osc Sync, PW-Wobb, PW-Squeeze, Harmonic, Phase Mod), ring mod and noise, two filters with the classic types, five envelopes, five LFOs, a 32-slot mod matrix, eight macros, arp with phrases, effects, delay and reverb. 8 or 16 voices. The same engine as the HYDRATE VST3. Unofficial and independent – not affiliated with ASM.",
+  "description": "DURST: a wave-morphing polysynth in the spirit of the ASM Hydrasynth. Three oscillators with 219 waves and WaveScan, four Mutants (FM-Linear, Wavestack, Osc Sync, PW-Wobb, PW-Squeeze, Harmonic, Phase Mod), ring mod and noise, two filters with the classic types, five envelopes, five LFOs, a 32-slot mod matrix, eight macros, arp with phrases, effects, delay and reverb. 8 or 16 voices. The same engine as the DURST VST3. Unofficial and independent – not affiliated with ASM.",
   "author": "swtdr34mz",
   "url": "https://github.com/swtdr34mz-afk/HYDRATE",
   "license": "MPL-2.0"

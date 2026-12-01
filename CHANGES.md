@@ -1,7 +1,15 @@
-# HYDRATE – changes
+# DURST – changes (called HYDRATE before 2.0.0)
 
 The newest first. When the version in CMakeLists.txt goes up and main builds, the release is made by itself with
 the notes of that version from here.
+
+## 2.0.0
+- HYDRATE is now DURST: a new name and a panel of its own, in water and lab glass - turquoise light on dark blue wells.
+- The controls are laid out anew: the patch display with its encoder in the middle, the module buttons in groups (sources, mix/filters/amp, envelopes, LFOs, effects), the eight-field control display over its eight knobs, arp, filters and macros below.
+- Your projects keep working: the plugin's ids did not change, so a song made with HYDRATE opens with DURST in its place.
+- Your own patches are copied from Documents/HYDRATE/Patches to Documents/DURST/Patches the first time.
+- Please delete the old HYDRATE plugin (HYDRATE.vst3, .component, .lv2, .app), or the DAW lists the synth twice. The Mac installer removes it by itself.
+- MPC: the plugin is called DURST too. Delete the old "swtdr34mz - VST - HYDRATE" folder from the drive.
 
 ## 1.5.4
 - Fix: sounds no longer lean to the left or wander from left to right with WIDTH up. In Rotate and Alter the first note now sits in the middle and the next ones spread to both sides, so a single note stays centred and a chord stays balanced. (Thanks MichealW WA for the report!)

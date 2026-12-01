@@ -2,17 +2,17 @@
 
 [User guide](README.md) › Patches
 
-A **patch** is a sound: every setting of the synth, with a name and a category. HYDRATE has 31 factory patches, and
+A **patch** is a sound: every setting of the synth, with a name and a category. DURST has 31 factory patches, and
 you can save as many of your own as you like.
 
 ## Choose a patch
 
-- **◀ ▶** (MAIN SYSTEMS): the previous or the next patch.
-- **The patch encoder**: drag it up or down, or use the mouse wheel on it, to step through the patches.
+- **◀ ▶** (PATCH): the previous or the next patch.
+- **The SELECT encoder**: drag it up or down, or use the mouse wheel on it, to step through the patches.
 - **BROWSE**: a list by category. Your own patches are under *User*.
-- **Your DAW's program list**: HYDRATE's patches are its programs, so a DAW that shows programs lists them too.
+- **Your DAW's program list**: DURST's patches are its programs, so a DAW that shows programs lists them too.
 
-The display in MAIN SYSTEMS shows the patch's number, its category and its name.
+The display in PATCH shows the patch's number, its category and its name.
 
 ## The factory patches
 
@@ -40,13 +40,13 @@ has its own effects. They all play at the same loudness. 031 *Init Saw* is a pla
 
 ## Save a patch
 
-1. Click **SAVE** in MAIN SYSTEMS.
+1. Click **SAVE** in PATCH.
 2. Type a name and click **Save** (or press Return). **Cancel** (or Esc) closes the window without saving.
-3. The display shows `SAVED: <name>`. The patch is now in BROWSE under *User*, and HYDRATE stays on it.
+3. The display shows `SAVED: <name>`. The patch is now in BROWSE under *User*, and DURST stays on it.
 
 A patch with the same name as one of yours replaces it. A patch whose category is *Init* is saved as *User*.
 
-If the display shows `SAVE FAILED`, HYDRATE could not write the file. See
+If the display shows `SAVE FAILED`, DURST could not write the file. See
 [Troubleshooting](troubleshooting.md#save-failed).
 
 ## Where your patches are
@@ -55,12 +55,12 @@ Each patch is one file, `<name>.hydrate`, in:
 
 | System | Folder |
 |---|---|
-| Windows | `Documents\HYDRATE\Patches` |
-| Mac | `~/Documents/HYDRATE/Patches` |
-| Linux | `~/Documents/HYDRATE/Patches` (or your Documents folder's name) |
+| Windows | `Documents\DURST\Patches` |
+| Mac | `~/Documents/DURST/Patches` |
+| Linux | `~/Documents/DURST/Patches` (or your Documents folder's name) |
 
-If HYDRATE cannot write there (on Windows, *Controlled folder access* or OneDrive can block the Documents folder),
-it saves to `HYDRATE\Patches` in the app data folder instead (Windows: `%APPDATA%\HYDRATE\Patches`). HYDRATE reads
+If DURST cannot write there (on Windows, *Controlled folder access* or OneDrive can block the Documents folder),
+it saves to `DURST\Patches` in the app data folder instead (Windows: `%APPDATA%\DURST\Patches`). DURST reads
 both folders.
 
 To open the folder: the **Folder** button in the SAVE window, or *Open patch folder* at the end of the BROWSE list.
@@ -98,7 +98,7 @@ Neither one saves anything: to keep the result, use SAVE.
 
 | Saved with the **patch** | Saved with the **DAW project** only |
 |---|---|
-| Every setting you reach in MODULE SELECT, VOICE, MACRO ASSIGN, MOD MATRIX, the ARPEGGIATOR and FILTER CONTROLS | MASTER VOLUME, VOICE SPREAD |
+| Every setting you reach in MODULES, VOICE, MACRO ASSIGN, MOD MATRIX, ARP, FILTER and MACROS | MASTER VOLUME, VOICE SPREAD |
 | The patch's name and category | 8 / 16 VOICES, ECO / HIGH, HOST SYNC |
 | The Step LFOs' steps | LOW SPLIT and its key |
 | | The window's size |
