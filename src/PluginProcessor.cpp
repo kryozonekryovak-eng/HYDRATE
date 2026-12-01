@@ -215,14 +215,24 @@ Patch HydrateProcessor::currentPatch() const
     return p;
 }
 
+/* the patches' folder: DURST/Patches (until 2.0 the plugin was called HYDRATE: the first time, the patches saved
+ * under the old name are copied over, the old folder stays as it was) */
+static juce::File durstFolder(const juce::File &base)
+{
+    auto dst = base.getChildFile("DURST").getChildFile("Patches");
+    auto old = base.getChildFile("HYDRATE").getChildFile("Patches");
+    if (!dst.isDirectory() && old.isDirectory())
+        old.copyDirectoryTo(dst);
+    return dst;
+}
 juce::File HydrateProcessor::patchFolder()
 {
-    return juce::File::getSpecialLocation(juce::File::userDocumentsDirectory).getChildFile("HYDRATE").getChildFile("Patches");
+    return durstFolder(juce::File::getSpecialLocation(juce::File::userDocumentsDirectory));
 }
 /* the second place: when Windows keeps apps out of Documents (Controlled folder access, OneDrive), patches go here */
 juce::File HydrateProcessor::patchFolder2()
 {
-    return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory).getChildFile("HYDRATE").getChildFile("Patches");
+    return durstFolder(juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory));
 }
 void HydrateProcessor::patchToXml(const Patch &p, juce::XmlElement &x)
 {

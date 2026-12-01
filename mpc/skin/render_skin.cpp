@@ -327,7 +327,7 @@ Image background(const Page &pg)
     drawSurface(g, { 0, 0, (float)TW, (float)TH }, 1.0f);
     g.setFont(font(Face::heavy, 20.0f).withExtraKerningFactor(0.18f));
     g.setColour(col::legend);
-    g.drawText("HYDRATE", Rectangle<float>(20, TH - 36, 140, 28), juce::Justification::centredLeft);
+    g.drawText("DURST", Rectangle<float>(20, TH - 36, 140, 28), juce::Justification::centredLeft);
     g.setFont(font(Face::label, 14.0f).withExtraKerningFactor(0.16f));
     g.setColour(col::title);
     g.drawText(pg.title, Rectangle<float>(170, TH - 36, 400, 28), juce::Justification::centredLeft);

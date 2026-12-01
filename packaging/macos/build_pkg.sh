@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the Mac installer, HYDRATE-macOS.pkg: VST3, AU and the standalone app, each one a choice in the installer.
+# Builds the Mac installer, DURST-macOS.pkg: VST3, AU and the standalone app, each one a choice in the installer.
 #   packaging/macos/build_pkg.sh [artefacts dir] [output .pkg]
 # The artefacts dir is the build's (default build/Hydrate_artefacts/Release). The version comes from CMakeLists.txt.
 #
@@ -14,7 +14,7 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 root="$(cd "$here/../.." && pwd)"
 art="${1:-$root/build/Hydrate_artefacts/Release}"
-out="${2:-$root/HYDRATE-macOS.pkg}"
+out="${2:-$root/DURST-macOS.pkg}"
 version=$(sed -n 's/^project(HYDRATE VERSION \([0-9.]*\).*/\1/p' "$root/CMakeLists.txt")
 [ -n "$version" ] || { echo "no version in CMakeLists.txt" >&2; exit 1; }
 
@@ -37,6 +37,9 @@ component() {
     cat > "$work/scripts-$id/preinstall" <<EOF
 #!/bin/sh
 [ -n "\$2" ] && [ -d "\$2/$name" ] && rm -rf "\$2/$name"
+# the plugin was called HYDRATE before 2.0.0: that copy goes too, or the host finds the same plugin twice
+old="\$(echo "$name" | sed 's/^DURST/HYDRATE/')"
+[ -n "\$2" ] && [ -d "\$2/\$old" ] && rm -rf "\$2/\$old"
 exit 0
 EOF
     # a new AU shows up in the hosts without a restart of the Mac
@@ -55,9 +58,9 @@ EOF
 }
 
 mkdir -p "$work/pkgs" "$work/resources"
-component vst3 "$art/VST3/HYDRATE.vst3"      /Library/Audio/Plug-Ins/VST3
-component au   "$art/AU/HYDRATE.component"   /Library/Audio/Plug-Ins/Components
-component app  "$art/Standalone/HYDRATE.app" /Applications
+component vst3 "$art/VST3/DURST.vst3"      /Library/Audio/Plug-Ins/VST3
+component au   "$art/AU/DURST.component"   /Library/Audio/Plug-Ins/Components
+component app  "$art/Standalone/DURST.app" /Applications
 
 sed "s/@VERSION@/$version/g" "$here/resources/welcome.html" > "$work/resources/welcome.html"
 cp "$here/resources/conclusion.html" "$work/resources/"

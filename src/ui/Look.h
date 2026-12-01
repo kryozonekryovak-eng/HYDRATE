@@ -1,8 +1,9 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 swtdr34mz (HYDRATE) */
-/* The look of a Hydrasynth's top panel: satin black steel with a fine texture, recessed section wells with orange
- * titles, brushed aluminium knob caps on black knurled skirts, endless encoders with white LED rings, black
- * rubber-topped buttons whose legends light (white, or the module buttons' orange), white-on-black OLEDs. The fonts
+/* HYDRATE's own look, water and lab glass: a titanium-grey anodised aluminium panel, deep blue anodised trays with
+ * turquoise titles, brushed aluminium knob caps on blue-black knurled skirts, endless encoders with turquoise LED
+ * rings, slate rubber-topped buttons whose legends light (white, turquoise or ice blue), cyan-on-deep-blue glass
+ * displays. The fonts
  * are embedded (Fira Sans, Anonymous Pro: SIL OFL, fonts/). */
 #pragma once
 #include <juce_audio_utils/juce_audio_utils.h>
@@ -11,9 +12,9 @@ namespace hyui
 {
 namespace col
 {
-const juce::Colour panel{0xff17171a}, well{0xff111113}, wellEdge{0xff2a2a2e}, title{0xffff6a1c}, legend{0xffe8e8e6},
-    dim{0xffa8a8ac}, orangeLit{0xffff8a2a}, orangeDim{0xffb05a1e}, whiteLit{0xfff4f8ff}, blueLit{0xff9fd0ff},
-    oledBg{0xff050506}, oled{0xffeef4ff}, oledDim{0xff6c7480}, line{0xffd9d9d9};
+const juce::Colour panel{0xff4d5862}, well{0xff142130}, wellEdge{0xff2a3a4c}, title{0xff3fd2da}, legend{0xffe6f1f5},
+    dim{0xff9db2be}, orangeLit{0xff62f0ff}, orangeDim{0xff3a98a2}, whiteLit{0xfff2fbff}, blueLit{0xff9fd4ff},
+    oledBg{0xff03111b}, oled{0xffa8f3ff}, oledDim{0xff4d8a9c}, line{0xffcfe3ea};
 }
 
 enum class Face { label, bold, heavy, mono };

@@ -41,16 +41,16 @@ Look::Look()
 {
     using namespace juce;
     setColour(ResizableWindow::backgroundColourId, col::panel);
-    setColour(PopupMenu::backgroundColourId, Colour(0xff19191c));
+    setColour(PopupMenu::backgroundColourId, Colour(0xff15202b));
     setColour(PopupMenu::textColourId, col::legend);
-    setColour(PopupMenu::highlightedBackgroundColourId, Colour(0xffd2561a));
+    setColour(PopupMenu::highlightedBackgroundColourId, Colour(0xff1f8a94));
     setColour(PopupMenu::highlightedTextColourId, Colours::white);
     setColour(PopupMenu::headerTextColourId, col::title);
-    setColour(AlertWindow::backgroundColourId, Colour(0xff19191c));
+    setColour(AlertWindow::backgroundColourId, Colour(0xff15202b));
     setColour(AlertWindow::textColourId, col::legend);
-    setColour(TextEditor::backgroundColourId, Colour(0xff050506));
+    setColour(TextEditor::backgroundColourId, Colour(0xff03111b));
     setColour(TextEditor::textColourId, col::oled);
-    setColour(TextButton::buttonColourId, Colour(0xff2a2a2e));
+    setColour(TextButton::buttonColourId, Colour(0xff2b3642));
 }
 juce::Typeface::Ptr Look::getTypefaceForFont(const juce::Font &) { return get().t[0]; }
 void Look::drawPopupMenuBackground(juce::Graphics &g, int w, int h)
@@ -198,7 +198,7 @@ void drawPanel(juce::Graphics &g, juce::Rectangle<float> r, float)
 {
     using namespace juce;
     /* anthracite steel, lighter where the light falls (top left) */
-    g.setGradientFill(ColourGradient(Colour(0xff3a3c41), r.getX(), r.getY(), Colour(0xff222326), r.getRight(), r.getBottom(), false));
+    g.setGradientFill(ColourGradient(Colour(0xff7b8894), r.getX(), r.getY(), Colour(0xff4f5a65), r.getRight(), r.getBottom(), false));
     g.fillRect(r);
 }
 void drawMetal(juce::Graphics &g, juce::Rectangle<float> r, float density)
@@ -317,15 +317,15 @@ void drawWell(juce::Graphics &g, juce::Rectangle<float> r, const juce::String &t
     /* an inlay of dark sanded plastic, set into the steel: the steel's cut edge around it (shadowed on the top and
      * left, lit on the bottom and right), the plastic standing a little proud with a soft moulded rim */
     Path cut;
-    cut.addRoundedRectangle(r.expanded(2.5f), 9.5f);
+    cut.addRoundedRectangle(r.expanded(2.5f), 16.5f);
     g.setColour(Colours::black.withAlpha(0.7f));
     g.fillPath(cut);
     g.setColour(Colours::white.withAlpha(0.16f));
     g.drawLine(r.getX() + 10, r.getBottom() + 2.6f, r.getRight() - 6, r.getBottom() + 2.6f, 1.0f);
     g.drawLine(r.getRight() + 2.6f, r.getY() + 10, r.getRight() + 2.6f, r.getBottom() - 6, 1.0f);
     Path p;
-    p.addRoundedRectangle(r, 8.0f);
-    g.setGradientFill(ColourGradient(Colour(0xff222326), r.getX(), r.getY(), Colour(0xff17181a), r.getRight(), r.getBottom(), false));
+    p.addRoundedRectangle(r, 15.0f);
+    g.setGradientFill(ColourGradient(Colour(0xff243850), r.getX(), r.getY(), Colour(0xff142233), r.getRight(), r.getBottom(), false));
     g.fillPath(p);
     {
         Graphics::ScopedSaveState s(g);
@@ -353,16 +353,17 @@ void drawWell(juce::Graphics &g, juce::Rectangle<float> r, const juce::String &t
     g.setGradientFill(ColourGradient(Colours::white.withAlpha(0.22f), r.getX(), r.getY(), Colours::black.withAlpha(0.5f), r.getRight(), r.getBottom(), false));
     g.strokePath(p, PathStrokeType(1.4f));
     if (title.isNotEmpty()) {
-        auto band = r.withHeight(30.0f).reduced(5.0f, 5.0f);
-        g.setColour(Colours::black.withAlpha(0.35f));
-        g.fillRoundedRectangle(band, 4.0f);
-        g.setColour(Colours::white.withAlpha(0.06f));
-        g.drawLine(band.getX() + 4, band.getBottom() + 0.5f, band.getRight() - 4, band.getBottom() + 0.5f, 1.0f);
-        g.setFont(font(Face::bold, 18.0f).withExtraKerningFactor(0.05f));
-        g.setColour(Colours::black.withAlpha(0.6f));
-        g.drawText(title, band.translated(0.8f, 1.0f), Justification::centred, false);
+        /* the title: turquoise, at the top left, a fine rule running on to the right */
+        auto band = r.withHeight(30.0f).reduced(16.0f, 5.0f);
+        g.setFont(font(Face::heavy, 17.0f).withExtraKerningFactor(0.16f));
+        float tw = (float)juce::GlyphArrangement::getStringWidthInt(g.getCurrentFont(), title) + 6.0f;
+        g.setColour(Colours::black.withAlpha(0.5f));
+        g.drawText(title, band.translated(0.8f, 1.0f), Justification::centredLeft, false);
         g.setColour(col::title);
-        g.drawText(title, band, Justification::centred, false);
+        g.drawText(title, band, Justification::centredLeft, false);
+        float ry = band.getCentreY() + 1.0f;
+        g.setGradientFill(ColourGradient(col::title.withAlpha(0.55f), band.getX() + tw + 8, ry, col::title.withAlpha(0.0f), band.getRight(), ry, false));
+        g.fillRect(Rectangle<float>(band.getX() + tw + 8, ry - 0.6f, band.getRight() - band.getX() - tw - 8, 1.2f));
     }
 }
 
@@ -384,7 +385,7 @@ static void paintKnob(juce::Graphics &g, juce::Rectangle<float> r)
         g.fillEllipse(r.translated(R * 0.07f, R * 0.12f).expanded(e));
     }
     /* the skirt */
-    g.setGradientFill(ColourGradient(Colour(0xff3c3d41), c.x - R * 0.6f, c.y - R * 0.6f, Colour(0xff050506), c.x + R * 0.7f, c.y + R * 0.8f, false));
+    g.setGradientFill(ColourGradient(Colour(0xff35485c), c.x - R * 0.6f, c.y - R * 0.6f, Colour(0xff03070c), c.x + R * 0.7f, c.y + R * 0.8f, false));
     g.fillEllipse(r);
     for (int i = 0; i < 60; i++) {
         float a = (float)i / 60.0f * MathConstants<float>::twoPi;
@@ -504,7 +505,7 @@ void drawLedRing(juce::Graphics &g, juce::Point<float> c, float radius, float po
             g.fillEllipse(p.x - 6, p.y - 6, 12, 12);
             g.setColour(col::whiteLit);
         } else
-            g.setColour(Colour(0xff202124));
+            g.setColour(Colour(0xff1b2733));
         g.fillPath(seg);
         g.setColour(Colours::black.withAlpha(0.6f));
         g.strokePath(seg, PathStrokeType(0.6f));
@@ -523,10 +524,10 @@ void drawButton(juce::Graphics &g, juce::Rectangle<float> r, const juce::String 
         g.fillRoundedRectangle(r.translated(1.0f + i * 0.5f, 2.0f + i * 0.7f).expanded((float)i * 0.6f), 5.0f);
     }
     /* the bezel, then the soft rubber top */
-    g.setGradientFill(ColourGradient(Colour(0xff4a4b50), b.getX(), b.getY(), Colour(0xff121214), b.getRight(), b.getBottom(), false));
+    g.setGradientFill(ColourGradient(Colour(0xff55636f), b.getX(), b.getY(), Colour(0xff10161d), b.getRight(), b.getBottom(), false));
     g.fillRoundedRectangle(b, 4.5f);
     auto face = b.reduced(2.2f);
-    g.setGradientFill(ColourGradient(Colour(0xff2a2b2f), face.getX(), face.getY(), Colour(0xff17181a), face.getX(), face.getBottom(), false));
+    g.setGradientFill(ColourGradient(Colour(0xff2b3642), face.getX(), face.getY(), Colour(0xff182029), face.getX(), face.getBottom(), false));
     g.fillRoundedRectangle(face, 3.5f);
     {
         /* the rubber's matte stipple */
@@ -553,7 +554,7 @@ void drawButton(juce::Graphics &g, juce::Rectangle<float> r, const juce::String 
         g.fillRoundedRectangle(face.reduced(1.5f), 2.5f);
     }
     if (text.isNotEmpty()) {
-        Colour tc = on ? lit : (kind == Lit::orange ? col::orangeDim : (dimLegend ? Colour(0xff8a8a8e) : col::legend));
+        Colour tc = on ? lit : (kind == Lit::orange ? col::orangeDim : (dimLegend ? Colour(0xff93a3b0) : col::legend));
         g.setFont(font(Face::heavy, printSize(textSize)));
         if (on) {
             g.setColour(tc.withAlpha(0.3f));
@@ -570,7 +571,7 @@ void drawLed(juce::Graphics &g, juce::Point<float> c, float r, float level, juce
 {
     using namespace juce;
     level = jlimit(0.0f, 1.0f, level);
-    g.setColour(Colour(0xff1d1d20));
+    g.setColour(Colour(0xff17222d));
     g.fillEllipse(c.x - r, c.y - r, 2 * r, 2 * r);
     if (level > 0.01f) {
         g.setColour(colour.withAlpha(0.3f * level));

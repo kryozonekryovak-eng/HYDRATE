@@ -24,7 +24,7 @@ public:
 
     juce::AudioProcessorEditor *createEditor() override;
     bool hasEditor() const override { return true; }
-    const juce::String getName() const override { return "HYDRATE"; }
+    const juce::String getName() const override { return "DURST"; }
     bool acceptsMidi() const override { return true; }
     bool producesMidi() const override { return false; }
     bool isMidiEffect() const override { return false; }
@@ -125,7 +125,7 @@ private:
 
 public:
     /* the phone remote (swtd-remote/): the main controls from a phone on the Wi-Fi */
-    swtd::remote::Remote remote{"HYDRATE", juce::Colour(0xff38d6c8), this};
+    swtd::remote::Remote remote{"DURST", juce::Colour(0xff38d6c8), this};
 
 private:
     void setupRemote();

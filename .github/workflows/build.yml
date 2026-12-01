@@ -1,4 +1,4 @@
-# Builds HYDRATE for Windows (VST3), the Mac (VST3, AU, Standalone; Apple Silicon and Intel), Linux (VST3, LV2,
+# Builds DURST for Windows (VST3), the Mac (VST3, AU, Standalone; Apple Silicon and Intel), Linux (VST3, LV2,
 # Standalone) and the MPC (mpc/) on every push, after
 # the engine's tests. The zip is under the run's
 # "Artifacts"; a tag v* (or a release published on GitHub) also puts it in its release.
@@ -58,7 +58,7 @@ jobs:
           git -C mpc-sdk remote add origin https://github.com/inmusic-software/mpc-plugin-builder-sdk
           git -C mpc-sdk fetch -q --depth 1 origin a5949cf6fe2cbfb95bcbe0ddf1f7ef555e71f2be
           git -C mpc-sdk checkout -q FETCH_HEAD
-      - name: the version (HYDRATE's)
+      - name: the version (DURST's)
         run: |
           v=$(sed -n 's/^project(HYDRATE VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
           sed -i -E "s/\"version\": \"[^\"]*\"/\"version\": \"$v\"/" mpc/plugin/plugin.json
@@ -68,17 +68,17 @@ jobs:
       - name: host test (the native build)
         run: |
           g++ -std=c++17 -O2 -Impc-sdk/framework mpc/test/mpc_host_test.cpp -ldl -o mpc_host_test
-          ./mpc_host_test "mpc/build/HYDRATE/build/native/hydrate.so"
+          ./mpc_host_test "mpc/build/DURST/build/native/durst.so"
       - name: package
         run: |
-          cd "mpc/build/HYDRATE/build"
-          file "swtdr34mz - VST - HYDRATE/VST/"*.so
-          cp "../README.md" "swtdr34mz - VST - HYDRATE/README.md"
-          zip -qr "$GITHUB_WORKSPACE/HYDRATE-MPC.zip" "swtdr34mz - VST - HYDRATE"
+          cd "mpc/build/DURST/build"
+          file "swtdr34mz - VST - DURST/VST/"*.so
+          cp "../README.md" "swtdr34mz - VST - DURST/README.md"
+          zip -qr "$GITHUB_WORKSPACE/DURST-MPC.zip" "swtdr34mz - VST - DURST"
       - uses: actions/upload-artifact@v4
         with:
-          name: HYDRATE-MPC
-          path: HYDRATE-MPC.zip
+          name: DURST-MPC
+          path: DURST-MPC.zip
       - name: the Open MPC catalog's tools (pinned)
         run: |
           git init -q openmpc
@@ -88,9 +88,9 @@ jobs:
       - name: catalog zips (per CPU) and the SDK zip
         run: |
           v=$(python3 -c "import json; print(json.load(open('mpc/plugin/plugin.json'))['version'])")
-          python3 openmpc/tools/sdk_release.py "mpc/build/HYDRATE/build/swtdr34mz - VST - HYDRATE" --version "$v" \
+          python3 openmpc/tools/sdk_release.py "mpc/build/DURST/build/swtdr34mz - VST - DURST" --version "$v" \
             --id hydrate --repo swtdr34mz-afk/HYDRATE --license MPL-2.0 -o dist
-          cp HYDRATE-MPC.zip "dist/HYDRATE-$v-mpc-sdk.zip"
+          cp DURST-MPC.zip "dist/DURST-$v-mpc-sdk.zip"
           {
             echo "## Open MPC catalog zips ($v)"
             for z in dist/*-mpc-armv7.zip dist/*-mpc-aarch64.zip; do
@@ -105,7 +105,7 @@ jobs:
           done
       - uses: actions/upload-artifact@v4
         with:
-          name: HYDRATE-catalog
+          name: DURST-catalog
           path: dist/*.zip
       - uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/v') && (github.event_name == 'release' || github.event_name == 'push')
@@ -130,8 +130,8 @@ jobs:
           fi
           if ! gh release view "v$v" >/dev/null 2>&1; then
             awk -v v="$v" '$0 ~ "^## " { on = ($2 == v) ; next } on' CHANGES.md > notes.md || true
-            [ -s notes.md ] || echo "HYDRATE $v" > notes.md
-            gh release create "v$v" $files --target "$GITHUB_SHA" --title "HYDRATE $v" --notes-file notes.md && exit 0
+            [ -s notes.md ] || echo "DURST $v" > notes.md
+            gh release create "v$v" $files --target "$GITHUB_SHA" --title "DURST $v" --notes-file notes.md && exit 0
             sleep 10
           fi
           tagsha=$(gh api "repos/${{ github.repository }}/commits/v$v" --jq .sha 2>/dev/null || true)
@@ -168,7 +168,7 @@ jobs:
             try { Invoke-WebRequest -Uri https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -OutFile pluginval.zip; Expand-Archive pluginval.zip -DestinationPath pluginval; break }
             catch { if ($i -eq 6) { throw }; Start-Sleep -Seconds 10 }
           }
-          $p = Start-Process -FilePath pluginval/pluginval.exe -ArgumentList '--strictness-level','8','--timeout-ms','900000','--output-dir','pluginval-log','--validate','"build/Hydrate_artefacts/Release/VST3/HYDRATE.vst3"' -Wait -PassThru -NoNewWindow
+          $p = Start-Process -FilePath pluginval/pluginval.exe -ArgumentList '--strictness-level','8','--timeout-ms','900000','--output-dir','pluginval-log','--validate','"build/Hydrate_artefacts/Release/VST3/DURST.vst3"' -Wait -PassThru -NoNewWindow
           Get-ChildItem pluginval-log -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName | Select-Object -Last 60 }
           if ($p.ExitCode -ne 0) { throw "pluginval failed ($($p.ExitCode))" }
       - uses: actions/upload-artifact@v4
@@ -182,25 +182,25 @@ jobs:
         shell: pwsh
         run: |
           $a = "build/Hydrate_artefacts/Release"
-          $o = "HYDRATE-Windows"
+          $o = "DURST-Windows"
           New-Item -ItemType Directory -Force $o | Out-Null
-          Copy-Item -Recurse "$a/VST3/HYDRATE.vst3" $o/
+          Copy-Item -Recurse "$a/VST3/DURST.vst3" $o/
           Copy-Item README.md $o/
-          Compress-Archive -Path $o -DestinationPath HYDRATE-Windows.zip
+          Compress-Archive -Path $o -DestinationPath DURST-Windows.zip
       - name: pluginval (macOS)
         if: runner.os == 'macOS'
         shell: bash
         run: |
           curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_macOS.zip
           unzip -q pluginval.zip
-          ./pluginval.app/Contents/MacOS/pluginval --strictness-level 8 --timeout-ms 900000 --validate "build/Hydrate_artefacts/Release/VST3/HYDRATE.vst3"
+          ./pluginval.app/Contents/MacOS/pluginval --strictness-level 8 --timeout-ms 900000 --validate "build/Hydrate_artefacts/Release/VST3/DURST.vst3"
       - name: auval (macOS)
         if: runner.os == 'macOS'
         continue-on-error: true
         shell: bash
         run: |
           mkdir -p ~/Library/Audio/Plug-Ins/Components
-          cp -R "build/Hydrate_artefacts/Release/AU/HYDRATE.component" ~/Library/Audio/Plug-Ins/Components/
+          cp -R "build/Hydrate_artefacts/Release/AU/DURST.component" ~/Library/Audio/Plug-Ins/Components/
           killall -9 AudioComponentRegistrar || true
           auval -v aumu Hydr Swtd
       - name: package (macOS)
@@ -208,17 +208,17 @@ jobs:
         shell: bash
         run: |
           a="build/Hydrate_artefacts/Release"
-          o=HYDRATE-macOS
+          o=DURST-macOS
           mkdir -p $o
-          cp -R "$a/VST3/HYDRATE.vst3" "$a/AU/HYDRATE.component" "$a/Standalone/HYDRATE.app" $o/
+          cp -R "$a/VST3/DURST.vst3" "$a/AU/DURST.component" "$a/Standalone/DURST.app" $o/
           for b in $o/*.vst3 $o/*.component $o/*.app; do codesign --force --deep -s - "$b"; done
           cp README.md $o/
-          lipo -info "$o/HYDRATE.vst3/Contents/MacOS/HYDRATE"
+          lipo -info "$o/DURST.vst3/Contents/MacOS/DURST"
           ditto -c -k --sequesterRsrc --keepParent $o $o.zip
           tar -czf $o.tar.gz $o   # (the same as a .tar.gz: some Macs' unzip had lost the plugins' signatures)
           # the installer: VST3, AU and app in their folders, without the xattr step (packaging/macos/build_pkg.sh)
-          packaging/macos/build_pkg.sh "$a" HYDRATE-macOS.pkg
-          pkgutil --payload-files HYDRATE-macOS.pkg
+          packaging/macos/build_pkg.sh "$a" DURST-macOS.pkg
+          pkgutil --payload-files DURST-macOS.pkg
       - name: pluginval (Linux)
         # the same check as on Windows, in a virtual screen. Up to three tries: pluginval's own VST3 host (stock JUCE 8
         # code) can crash by itself at the end of its parameter fuzz test (Tracktion/pluginval#177); a plug-in that
@@ -229,7 +229,7 @@ jobs:
           curl -fsSL --retry 6 --retry-all-errors --retry-delay 10 -o pluginval.zip https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Linux.zip
           unzip -q pluginval.zip
           for i in 1 2 3; do
-            xvfb-run -a ./pluginval --strictness-level 8 --timeout-ms 600000 --validate "build/Hydrate_artefacts/Release/VST3/HYDRATE.vst3" && exit 0
+            xvfb-run -a ./pluginval --strictness-level 8 --timeout-ms 600000 --validate "build/Hydrate_artefacts/Release/VST3/DURST.vst3" && exit 0
             echo "::warning::pluginval try $i did not pass"
           done
           exit 1
@@ -239,9 +239,9 @@ jobs:
         shell: bash
         run: |
           a="build/Hydrate_artefacts/Release"
-          o=HYDRATE-Linux
+          o=DURST-Linux
           mkdir -p $o
-          cp -R "$a/VST3/HYDRATE.vst3" "$a/LV2/HYDRATE.lv2" "$a/Standalone/HYDRATE" $o/
+          cp -R "$a/VST3/DURST.vst3" "$a/LV2/DURST.lv2" "$a/Standalone/DURST" $o/
           cp README.md $o/
           tar czf $o.tar.gz $o
 
@@ -260,19 +260,19 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: HYDRATE-${{ matrix.name }}
+          name: DURST-${{ matrix.name }}
           path: |
-            HYDRATE-*.zip
-            HYDRATE-*.tar.gz
-            HYDRATE-*.pkg
+            DURST-*.zip
+            DURST-*.tar.gz
+            DURST-*.pkg
       - name: release
         if: startsWith(github.ref, 'refs/tags/v') && (github.event_name == 'release' || github.event_name == 'push')
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            HYDRATE-*.zip
-            HYDRATE-*.tar.gz
-            HYDRATE-*.pkg
+            DURST-*.zip
+            DURST-*.tar.gz
+            DURST-*.pkg
       - name: automatic release (a new version on main)
         # the Windows and the Mac job each put their downloads in: the first makes the release, the other adds to it
         # (by hand - Actions -> build -> Run workflow on main: a download the release is missing is added to it)
@@ -283,7 +283,7 @@ jobs:
         run: |
           v=$(sed -n 's/^project(HYDRATE VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
           if [ -z "$v" ]; then echo "no version found"; exit 0; fi
-          files=$(ls HYDRATE-*.zip HYDRATE-*.tar.gz HYDRATE-*.pkg 2>/dev/null || true)   # (Windows: no .tar.gz, no .pkg)
+          files=$(ls DURST-*.zip DURST-*.tar.gz DURST-*.pkg 2>/dev/null || true)   # (Windows: no .tar.gz, no .pkg)
           [ -n "$files" ] || { echo "nothing to release"; exit 0; }
           if [ "${{ github.event_name }}" = workflow_dispatch ]; then
             have=$(gh release view "v$v" --json assets -q '.assets[].name' 2>/dev/null || true)
@@ -294,8 +294,8 @@ jobs:
           fi
           if ! gh release view "v$v" >/dev/null 2>&1; then
             awk -v v="$v" '$0 ~ "^## " { on = ($2 == v) ; next } on' CHANGES.md > notes.md || true
-            [ -s notes.md ] || echo "HYDRATE $v" > notes.md
-            gh release create "v$v" $files --target "$GITHUB_SHA" --title "HYDRATE $v" --notes-file notes.md && exit 0
+            [ -s notes.md ] || echo "DURST $v" > notes.md
+            gh release create "v$v" $files --target "$GITHUB_SHA" --title "DURST $v" --notes-file notes.md && exit 0
             sleep 10   # (the other job made it just now)
           fi
           # already there: add this job's downloads - only to the release of this very commit (a later push
