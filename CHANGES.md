@@ -7,6 +7,7 @@ the notes of that version from here.
 - A new look, just for fun: DURST as a translucent aqua case from 1998 - liquid chrome knobs, gel buttons, a dripping chrome logo, pools of water with light dancing on their floor.
 - There is water inside: it moves while you play and rises with the level, bubbles come up.
 - Pixel LCD displays in ice blue, the patch display with a spectrum analyzer of what you play; long patch names scroll.
+- Fix: Distort no longer bangs out a very loud burst when you change its preset (or its Tone across the middle) while a note plays - the tone filter jumped by tens of dB. A safety net now also keeps a broken value of any Pre/Post FX from reaching your DAW. (Thanks hypr for the report!)
 - Env loops: the top of the range is Infinite, and the DAW and the MPC now say so too (they showed 50).
 
 ## 2.0.1
