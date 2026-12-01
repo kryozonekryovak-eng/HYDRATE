@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 swtdr34mz (HYDRATE) */
-/* HYDRATE's own look, water and lab glass: a titanium-grey anodised aluminium panel, deep blue anodised trays with
+/* DURST's look: a 90s car radio's front crossed with a classic media player's skin - dark grey moulded plastic,
+ * ridged title bars, green pixel LCDs with a spectrum analyzer. (Earlier: water and lab glass: a titanium-grey anodised aluminium panel, deep blue anodised trays with
  * turquoise titles, brushed aluminium knob caps on blue-black knurled skirts, endless encoders with turquoise LED
  * rings, slate rubber-topped buttons whose legends light (white, turquoise or ice blue), cyan-on-deep-blue glass
  * displays. The fonts
@@ -12,9 +13,9 @@ namespace hyui
 {
 namespace col
 {
-const juce::Colour panel{0xff4d5862}, well{0xff142130}, wellEdge{0xff2a3a4c}, title{0xff3fd2da}, legend{0xffe6f1f5},
-    dim{0xff9db2be}, orangeLit{0xff62f0ff}, orangeDim{0xff3a98a2}, whiteLit{0xfff2fbff}, blueLit{0xff9fd4ff},
-    oledBg{0xff03111b}, oled{0xffa8f3ff}, oledDim{0xff4d8a9c}, line{0xffcfe3ea};
+const juce::Colour panel{0xff0a5670}, well{0xff031a24}, wellEdge{0xff2a90b0}, title{0xff7ff6ff}, legend{0xffffffff},
+    dim{0xffc6eef8}, orangeLit{0xff6ff4ff}, orangeDim{0xff3aa8c0}, whiteLit{0xffffffff}, blueLit{0xff9ff0ff},
+    oledBg{0xff010c14}, oled{0xffaafcff}, oledDim{0xff4fb6cc}, line{0xffe0faff};
 }
 
 enum class Face { label, bold, heavy, mono };

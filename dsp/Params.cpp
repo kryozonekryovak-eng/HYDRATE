@@ -502,6 +502,13 @@ static void timeText(float s, char *o, int n)
 void paramText(int p, float v, char *o, int n, bool bpm)
 {
     const ParamDef &d = pdef(p);
+    if (p >= P_ENV1 && p < P_ENV1 + 5 * EN_N && (p - P_ENV1) % EN_N == EN_LOOP) {   /* (as the panel says it: the top is endless) */
+        int l = (int)std::lround(v);
+        if (l <= 0) std::snprintf(o, (size_t)n, "Off");
+        else if (l >= 50) std::snprintf(o, (size_t)n, "Infinite");
+        else std::snprintf(o, (size_t)n, "%d", l + 1);
+        return;
+    }
     switch (d.kind) {
     case K_CHOICE:
     case K_ONOFF: {
