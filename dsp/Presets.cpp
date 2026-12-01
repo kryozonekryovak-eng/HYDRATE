@@ -163,7 +163,22 @@ int D(const char *g, const char *n) { return findDest(g, n); }
 std::vector<Patch> build()
 {
     std::vector<Patch> v;
-    auto add = [&](Maker &m) { v.push_back(m.p); };
+    /* a few factory patches centred: a loud source panned to one side tilted the whole sound that way. The mixer's
+     * pans move together by the amount measured to bring the two sides level (tests/engine_tests.cpp, BALANCE), so
+     * the spread between the sources stays. (Surf Static keeps its noise wandering on purpose.) */
+    static const struct { const char *name; float shift; } CENTRE[] = {
+        {"Glass Cathedral", 14.0f}, {"Neon Cascade", 17.0f}, {"Silk Orchestra", 19.0f}, {"Vox Machina", 8.0f},
+        {"Harmonic Tides", 33.0f},
+    };
+    auto add = [&](Maker &m) {
+        for (auto &c : CENTRE)
+            if (std::strcmp(c.name, m.p.name) == 0)
+                for (int s = 0; s < 5; s++) {
+                    float q = m.p.v[P_MX_PAN1 + s] + c.shift;
+                    m.p.v[P_MX_PAN1 + s] = q < -64.0f ? -64.0f : q > 64.0f ? 64.0f : q;
+                }
+        v.push_back(m.p);
+    };
     /* macro names (MACRO_NAME): 1 Cutoff 2 Reso 8 Wavescan 9 WavStack 10 FM 12 Warp 13 Harmonic 18 Drive 21 Filter
      * 26 Width 33 Chorus 41 Delay 42 Reverb 44 Freeze 56 Wobble 58 Shimmer */
     /* the first ten: the showcase (the MPC opens with them) - every one with four macros worth turning, velocity,

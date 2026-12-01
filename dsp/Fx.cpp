@@ -520,8 +520,10 @@ void Delay::process(float *L, float *R, int n)
             float fl = ftL.lp(yl, ftG), fr = ftR.lp(yr, ftG);
             buf[0][(size_t)w] = softT(0.5f * (xl + xr) + fr * fb);
             buf[1][(size_t)w] = softT(fl * fb);
+            /* the right side's echoes are each a feedback step quieter than the left's before them: lifted by as much,
+             * so the echoes bounce at one level and the delay doesn't pull to the left (up to 4x, at a low feedback) */
             ol = yl;
-            orr = yr;
+            orr = yr / std::max(fb, 0.25f);
             break;
         }
         case DT_LRC: {

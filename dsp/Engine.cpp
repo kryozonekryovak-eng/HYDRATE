@@ -332,12 +332,23 @@ void Engine::playNote(int key, int note, float vel)
 {
     int i = findVoice();
     Voice &v = V[i];
-    /* its place in the stereo field: Rotate and Random left to right, Alter from the centre out */
+    /* its place in the stereo field. Rotate and Alter: from the centre out, by how many notes already sound - the
+     * first note in the middle, the next ones alternately right and left (Rotate starts right, Alter left), so a
+     * single note stays centred and a chord stays balanced however the voices rotate (it used to follow the voice's
+     * number: the first voice hard left, a pad's chord leaning left and wandering across). Random: any place. */
     int n = polyN();
-    if ((int)pat.v[P_VO_STMODE] == SM_ALTER)
-        v.panPos = (i & 1 ? 1.0f : -1.0f) * ((float)(i / 2) + 0.5f) / ((float)n * 0.5f);
-    else
+    int mode = (int)pat.v[P_VO_STMODE];
+    if (mode == SM_RANDOM)
         v.panPos = -1.0f + (2.0f * (float)i + 1.0f) / (float)n;
+    else {
+        int k = 0;
+        for (int j = 0; j < n; j++)
+            if (j != i && V[j].active && V[j].gate)
+                k++;
+        float step = 1.0f / (float)std::max(1, n / 2), mag = std::min(1.0f, (float)((k + 1) / 2) * step);
+        bool right = (k & 1) != (mode == SM_ALTER);
+        v.panPos = k == 0 ? 0.0f : (right ? mag : -mag);
+    }
     bool held = v.active && v.gate;
     /* VOICE SPREAD: up to +-7 cents and a touch of cutoff, different for every note */
     float sDet = spread > 0.0f ? rndF(rseed) * spread * 0.07f : 0.0f;
