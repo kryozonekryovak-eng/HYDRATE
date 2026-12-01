@@ -3,6 +3,9 @@
 The newest first. When the version in CMakeLists.txt goes up and main builds, the release is made by itself with
 the notes of that version from here.
 
+## 2.0.1
+- Fix: the window no longer opens larger than your screen. A fresh install (or a size kept from a bigger screen) now opens at most about 86 % of the screen wide and 78 % high, so the title bar and the resize corner stay in reach - e.g. in Cubase. (Thanks jptoojptoo for the report!)
+
 ## 2.0.0
 - HYDRATE is now DURST: a new name and a panel of its own, in water and lab glass - turquoise light on dark blue wells.
 - The controls are laid out anew: the patch display with its encoder in the middle, the module buttons in groups (sources, mix/filters/amp, envelopes, LFOs, effects), the eight-field control display over its eight knobs, arp, filters and macros below.
