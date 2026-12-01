@@ -1,7 +1,7 @@
 # HYDRATE for the MPC
 
 The HYDRATE synth as a plugin for Akai MPC standalone hardware: the same engine as the HYDRATE VST3, built with Akai's
-MPC Plugin SDK. A wave-morphing polysynth in the manner of the ASM Hydrasynth: three oscillators with 219 waves and
+MPC Plugin SDK. A wave-morphing polysynth in the spirit of the ASM Hydrasynth: three oscillators with 219 waves and
 WaveScan, four Mutants, ring mod and noise, two filters, five envelopes, five LFOs, a 32-slot mod matrix, eight
 macros, arp with phrases, effects, delay and reverb. 8 or 16 voices.
 

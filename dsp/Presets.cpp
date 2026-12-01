@@ -169,7 +169,7 @@ std::vector<Patch> build()
     /* the first ten: the showcase (the MPC opens with them) - every one with four macros worth turning, velocity,
      * aftertouch and the mod wheel doing something musical, and its own space */
     {
-        Maker m("Hydra Dawn", "Pad");
+        Maker m("Durst Dawn", "Pad");
         m.scan(0, {"Horizon 2", "Glefan 4", "Spect A 3", "Horizon 6", "Glefan 2"}, 1.0f)
             .scan(1, {"Vokz 3", "Horizon 1", "Glefan 6"}, 1.0f).set(pOsc(1, OS_CENT), 7).set(pOsc(1, OS_SEMI), 12)
             .wave(2, "Sine").set(pOsc(2, OS_SEMI), -12)
@@ -446,7 +446,7 @@ std::vector<Patch> build()
         add(m);
     }
     {
-        Maker m("Bit Hydra", "Bass");
+        Maker m("Bit Durst", "Bass");
         m.wave(0, "Alweg 3").set(pOsc(0, OS_BITS), 9).mut(0, MU_FM, 0.5f, 40, 100, 30).wave(2, "Sine").set(pOsc(2, OS_SEMI), -12)
             .mix(0, 100).mix(2, 90).f1(F1_FAT24, 46, 50, 40, 30).env(0, 0, 0.3f, 20, 0.2f).env(1, 0, 0.5f, 100, 0.15f)
             .env(2, 0, 0.25f, 0, 0.2f).mod(SRC_ENV1 + 2, "Mutant 1", "Depth", 50).set(P_VO_POLY, PO_MONO).set(P_VO_SNAP, 1)
@@ -454,7 +454,7 @@ std::vector<Patch> build()
         add(m);
     }
     {
-        Maker m("Unison Hydra", "Lead");
+        Maker m("Unison Durst", "Lead");
         m.wave(0, "Saw").wave(1, "Square").set(pOsc(1, OS_SEMI), -12).mix(0, 110).mix(1, 60).f1(F1_FAT24, 90, 20, 16, 40)
             .env(1, 0.004f, 0.6f, 110, 0.5f).set(P_VO_POLY, PO_UNI).set(P_VO_DENSITY, 6).set(P_VO_DETUNE, 40)
             .set(P_VO_WIDTH, 127).set(P_VO_GLIDE, GL_GLIDE).set(P_VO_GTIME, 24).delay(DT_PAN, 300, 45, 22, 12)
@@ -495,7 +495,7 @@ std::vector<Patch> build()
         add(m);
     }
     {
-        Maker m("Hydra Strings", "Strings");
+        Maker m("Durst Strings", "Strings");
         m.wave(0, "Saw").mut(0, MU_STACK, 1, 46, 100).wave(1, "Resyn 2").set(pOsc(1, OS_SEMI), 12).mix(0, 110).mix(1, 50)
             .f1(F1_LDR12, 84, 10, 10, 40).env(0, 0.8f, 1.0f, 80, 1.5f).env(1, 0.7f, 1.0f, 118, 1.6f)
             .set(P_VO_WIDTH, 110).set(P_VO_AFEEL, 20).set(P_VO_WARM, 1).fx(0, FX_CHORUS, 1, 30).reverb(RT_HALL, 4.5f, 34)
@@ -518,7 +518,7 @@ std::vector<Patch> build()
        Amp Level takes the first part; if it would need more than full scale,
        the mixer levels make up the rest. */
     static const struct { const char *n; float g; } T[] = {
-        {"Hydra Dawn", 1.23f},
+        {"Durst Dawn", 1.23f},
         {"Glass Cathedral", 0.72f},
         {"Abyss Bass", 0.66f},
         {"Neon Cascade", 0.74f},
@@ -540,13 +540,13 @@ std::vector<Patch> build()
         {"Boutique Bass", 2.49f},
         {"Steiner Scream", 0.33f},
         {"Eight Pole Dusk", 1.42f},
-        {"Bit Hydra", 0.74f},
-        {"Unison Hydra", 0.34f},
+        {"Bit Durst", 0.74f},
+        {"Unison Durst", 0.34f},
         {"Surf Static", 4.00f},
         {"Squeezed Saw Keys", 0.87f},
         {"Sub Mutant", 1.39f},
         {"Cluster Bells", 1.47f},
-        {"Hydra Strings", 1.15f},
+        {"Durst Strings", 1.15f},
         {"Flux Capacitor", 0.69f},
     };
     for (auto &p : v)

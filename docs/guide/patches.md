@@ -18,19 +18,19 @@ The display in MAIN SYSTEMS shows the patch's number, its category and its name.
 
 | No. | Name | Category | | No. | Name | Category |
 |---|---|---|---|---|---|---|
-| 001 | Hydra Dawn | Pad | | 017 | Cassette Keys | Keys |
+| 001 | Durst Dawn | Pad | | 017 | Cassette Keys | Keys |
 | 002 | Glass Cathedral | Bell | | 018 | Ring Foundry | FX |
 | 003 | Abyss Bass | Bass | | 019 | Wooden Gate | Pluck |
 | 004 | Neon Cascade | Arp | | 020 | Boutique Bass | Bass |
 | 005 | Silk Orchestra | Strings | | 021 | Steiner Scream | Lead |
 | 006 | Sync Viper | Lead | | 022 | Eight Pole Dusk | Pad |
-| 007 | Vox Machina | Vox | | 023 | Bit Hydra | Bass |
-| 008 | Harmonic Tides | Texture | | 024 | Unison Hydra | Lead |
+| 007 | Vox Machina | Vox | | 023 | Bit Durst | Bass |
+| 008 | Harmonic Tides | Texture | | 024 | Unison Durst | Lead |
 | 009 | Brass Monument | Brass | | 025 | Surf Static | FX |
 | 010 | Phase Keys | Keys | | 026 | Squeezed Saw Keys | Keys |
 | 011 | Phrase Machine | Arp | | 027 | Sub Mutant | Bass |
 | 012 | Step Garden | Seq | | 028 | Cluster Bells | Bell |
-| 013 | Deep Water | Drone | | 029 | Hydra Strings | Strings |
+| 013 | Deep Water | Drone | | 029 | Durst Strings | Strings |
 | 014 | Bronze Section | Brass | | 030 | Flux Capacitor | FX |
 | 015 | Electric Tines | Keys | | 031 | Init Saw | Init |
 | 016 | Orland Drawbars | Organ | | | | |

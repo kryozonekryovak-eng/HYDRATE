@@ -104,7 +104,7 @@ Eigene Patches (SAVE) landen in `Dokumente/HYDRATE/Patches` (wenn Windows den Or
   SquRoo, Harmon), band-limited at every pitch. Osc 1 and 2: **WaveScan** through a list of up to eight waves
   (OFF, Silence). Semi, Cents, Keytrack, **BitRedux**.
 - **Four Mutants** (two in series after osc 1 and after osc 2), each **FM-Lin** (Sine, Triangle, Osc 1-3, Ring,
-  Noise, Mutant 1-4 as source), **WavStack**, **OSC Sync** (Ratio, Window), **PW-Orig**, **PW-Sqeez**, **PW-ASM**
+  Noise, Mutant 1-4 as source), **WavStack**, **OSC Sync** (Ratio, Window), **PW-Orig**, **PW-Sqeez**, **PW-Wobb**
   (eight Warp points), **Harmonic**, **PhazDiff**; Ratio 0.25-64, Depth, Feedback 0-150 %, Dry/Wet.
 - **Ring-Noise**: ring modulator (two of eight sources, Depth), noise in seven colours.
 - **Mixer**: level, pan and filter ratio for each source; filters in **Series** or **Parallel**.
