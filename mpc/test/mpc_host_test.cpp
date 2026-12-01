@@ -410,7 +410,7 @@ int main(int argc, char **argv)
         check(rms(s, 4410, 44100 * 3) > 1e-3 && rms(s, 44100 * 5, 44100 * 6) < 1e-3, "the arp plays on the tempo and stops");
     }
 
-    /* CPU: every factory program's worst, and a big chord on the heaviest (Hydra Dawn) at ECO and HIGH, 8 voices */
+    /* CPU: every factory program's worst, and a big chord on the heaviest (Durst Dawn) at ECO and HIGH, 8 voices */
     {
         int qi = param(p, "Quality");
         double c[2];

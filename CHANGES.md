@@ -3,10 +3,14 @@
 The newest first. When the version in CMakeLists.txt goes up and main builds, the release is made by itself with
 the notes of that version from here.
 
-## 1.5.3
+## 1.5.4
 - Fix: sounds no longer lean to the left or wander from left to right with WIDTH up. In Rotate and Alter the first note now sits in the middle and the next ones spread to both sides, so a single note stays centred and a chord stays balanced. (Thanks MichealW WA for the report!)
 - Fix: the Pan delay's echoes bounce at one level - it used to pull to the left.
 - Five factory patches centred (Glass Cathedral, Neon Cascade, Silk Orchestra, Vox Machina, Harmonic Tides).
+
+## 1.5.3
+<!-- no-announce -->
+- New names, same sounds: the mutant mode PW-Wobb and the presets Durst Dawn, Durst Strings, Unison Durst, Bit Durst.
 
 ## 1.5.2
 - Larger print on the panel: knob and section legends, the arpeggiator's lists and the displays are easier to read, also on a 1080p screen.

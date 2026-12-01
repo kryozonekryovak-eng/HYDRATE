@@ -65,7 +65,7 @@ If HYDRATE does not show up, see [Troubleshooting](troubleshooting.md).
 
 1. In your DAW, make a new **instrument** track and choose HYDRATE (maker: swtdr34mz). In the standalone app, pick
    your audio and MIDI devices under its *Options*.
-2. Play a few notes. HYDRATE opens with the first factory patch, **Hydra Dawn**.
+2. Play a few notes. HYDRATE opens with the first factory patch, **Durst Dawn**.
 3. Step through the patches: click **◀** or **▶** in MAIN SYSTEMS, or turn the large patch encoder above them
    (drag it up or down, or use the mouse wheel on it). The display above the buttons shows the patch's number,
    category and name.

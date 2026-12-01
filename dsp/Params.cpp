@@ -12,7 +12,7 @@ namespace hy
 /* ------------------------------------------------------------------ lists --- */
 static const char *const ONOFF[] = {"Off", "On"};
 static const char *const OSCMODE[] = {"Single", "WaveScan"};
-static const char *const MUTMODE[] = {"FM-Lin", "WavStack", "OSC Sync", "PW-Orig", "PW-Sqeez", "PW-ASM", "Harmonic", "PhazDiff"};
+static const char *const MUTMODE[] = {"FM-Lin", "WavStack", "OSC Sync", "PW-Orig", "PW-Sqeez", "PW-Wobb", "Harmonic", "PhazDiff"};
 static const char *const FMSRC[] = {"Sine", "Triangle", "Osc 1", "Osc 2", "Osc 3", "Ring Mod", "Noise", "Mutant 1", "Mutant 2", "Mutant 3", "Mutant 4"};
 static const char *const SYNCSRC[] = {"Osc 1", "Osc 2", "Osc 3"};
 static const char *const RINGSRC[] = {"Osc 1", "Osc 2", "Osc 3", "Noise", "Mutant 1", "Mutant 2", "Mutant 3", "Mutant 4"};

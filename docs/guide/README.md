@@ -1,6 +1,6 @@
 # HYDRATE user guide
 
-HYDRATE is a wave-morphing polysynth in the manner of the ASM Hydrasynth, as a VST3 (Windows, Mac, Linux), an Audio
+HYDRATE is a wave-morphing polysynth in the spirit of the ASM Hydrasynth, as a VST3 (Windows, Mac, Linux), an Audio
 Unit (Mac), an LV2 (Linux), a standalone app and a plugin for the Akai MPC. This guide explains how to play it, how to
 find your way around its panel and how to keep your own sounds.
 
