@@ -9,6 +9,9 @@ the notes of that version from here.
 - Pixel LCD displays in ice blue, the patch display with a spectrum analyzer of what you play; long patch names scroll.
 - Env loops: the top of the range is Infinite, and the DAW and the MPC now say so too (they showed 50).
 
+## 2.0.1
+- Fix: the window no longer opens larger than your screen. A fresh install (or a size kept from a bigger screen) now opens at most about 86 % of the screen wide and 78 % high, so the title bar and the resize corner stay in reach - e.g. in Cubase. (Thanks jptoojptoo for the report!)
+
 ## 2.0.0
 - HYDRATE is now DURST: a new name and a panel of its own, in water and lab glass - turquoise light on dark blue wells.
 - The controls are laid out anew: the patch display with its encoder in the middle, the module buttons in groups (sources, mix/filters/amp, envelopes, LFOs, effects), the eight-field control display over its eight knobs, arp, filters and macros below.
