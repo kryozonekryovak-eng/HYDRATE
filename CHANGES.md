@@ -3,6 +3,9 @@
 The newest first. When the version in CMakeLists.txt goes up and main builds, the release is made by itself with
 the notes of that version from here.
 
+## 1.5.2
+- Larger print on the panel: knob and section legends, the arpeggiator's lists and the displays are easier to read, also on a 1080p screen.
+
 ## 1.5.1
 <!-- no-announce -->
 Fix: the phone remote connects at once - a phone browser's spare connections no longer hold it up, so no more scanning the QR code twice. The PHONE panel now says that Windows and the phone each ask once about network access.

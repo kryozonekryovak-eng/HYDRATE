@@ -581,9 +581,15 @@ void drawLed(juce::Graphics &g, juce::Point<float> c, float r, float level, juce
 }
 void drawLegend(juce::Graphics &g, const juce::String &t, juce::Rectangle<float> r, float size, juce::Justification j, juce::Colour c)
 {
-    g.setFont(font(Face::bold, printSize(size)));
+    const float h = legendSize(size);
+    g.setFont(font(Face::bold, h));
     g.setColour(c);
-    g.drawFittedText(t, r.expanded(0.0f, 2.0f).toNearestInt(), j, 2, 0.75f);
+    /* the box grown with the print (around its middle, so the legend stays where it was) */
+    auto box = r.withSizeKeepingCentre(r.getWidth() * (j.testFlags(juce::Justification::horizontallyCentred) ? juce::jmax(1.0f, h / juce::jmax(1.0f, size) * 0.9f) : 1.0f),
+                                       juce::jmax(r.getHeight() + 4.0f, h * 1.15f));
+    if (j.testFlags(juce::Justification::left)) box.setX(r.getX());
+    if (j.testFlags(juce::Justification::right)) box.setX(r.getRight() - box.getWidth());
+    g.drawFittedText(t, box.toNearestInt(), j, 2, 0.75f);
 }
 void drawTag(juce::Graphics &g, juce::Rectangle<float> r)
 {

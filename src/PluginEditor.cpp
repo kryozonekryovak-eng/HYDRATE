@@ -1325,7 +1325,7 @@ void Panel::paintBackground(juce::Graphics &g, float density)
         g.setFont(font(Face::heavy, 34.0f).withExtraKerningFactor(0.12f));
         g.setColour(col::legend);
         g.drawText("HYDRATE", Rectangle<float>(86, 34, 170, 40), Justification::centredLeft);
-        g.setFont(font(Face::label, 11.5f).withExtraKerningFactor(0.18f));
+        g.setFont(font(Face::label, 12.5f).withExtraKerningFactor(0.16f));
         g.setColour(col::dim);
         g.drawText("WAVE MORPHING SYNTH", Rectangle<float>(88, 72, 170, 16), Justification::centredLeft);
         drawTag(g, Rectangle<float>(96, 98, 120, 24));
@@ -1461,7 +1461,7 @@ void Panel::paintMainDisplay(juce::Graphics &g)
     g.setColour(Colour(0xff2c2c30));
     g.drawRoundedRectangle(r.expanded(4), 4.0f, 1.2f);
     /* the top line: the patch's number and category */
-    g.setFont(font(Face::mono, 11.0f));
+    g.setFont(font(Face::mono, 12.5f));
     g.setColour(col::oledDim);
     int prog = proc.getCurrentProgram();
     g.drawText(juce::String(prog + 1).paddedLeft('0', 3) + "  " + proc.patchCategory().toUpperCase(), r.reduced(6, 4).withHeight(14), Justification::centredLeft);
@@ -1526,7 +1526,7 @@ void Panel::paintMainDisplay(juce::Graphics &g)
     g.strokePath(p, PathStrokeType(3.0f));
     g.setColour(Colour(0xffbfe4ff));
     g.strokePath(p, PathStrokeType(1.3f));
-    g.setFont(font(Face::mono, 13.0f));
+    g.setFont(font(Face::mono, 14.0f));
     g.setColour(col::oled);
     g.drawFittedText(proc.patchName(), Rectangle<int>((int)r.getX() + 4, (int)r.getBottom() - 24, (int)r.getWidth() - 8, 18), Justification::centred, 1, 0.7f);
 }
@@ -1535,7 +1535,7 @@ void Panel::paintDisplay(juce::Graphics &g)
 {
     using namespace juce;
     auto r = R_DISP;
-    g.setFont(font(Face::mono, 11.0f));
+    g.setFont(font(Face::mono, 12.5f));
     g.setColour(col::oledDim);
     juce::String head = moduleName(module);
     if (module == M_MACRO && macroSel >= 0)
@@ -1560,23 +1560,23 @@ void Panel::paintDisplay(juce::Graphics &g)
             g.setColour(Colour(0xff3b3d42));
             g.fillRoundedRectangle(box, 3.0f);
         }
-        g.setFont(font(Face::mono, 13.0f));
+        g.setFont(font(Face::mono, 14.0f));
         g.setColour(col::oled);
         if (e.text2) {
             g.setColour(e.editSecond ? col::oledDim : col::oled);
             g.drawFittedText(e.text(), box.withHeight(18).translated(0, 6).toNearestInt(), Justification::centred, 1, 0.6f);
             g.setColour(e.editSecond ? col::oled : col::oledDim);
-            g.setFont(font(Face::mono, 11.0f));
+            g.setFont(font(Face::mono, 12.5f));
             g.drawFittedText(e.text2(), box.withTrimmedTop(26).toNearestInt(), Justification::centred, 2, 0.6f);
             g.setColour(col::oledDim);
-            g.setFont(font(Face::mono, 10.0f));
-            g.drawText(e.label, box.withHeight(10).translated(0, -1), Justification::centred);
+            g.setFont(font(Face::mono, 11.5f));
+            g.drawText(e.label, box.withHeight(12).translated(0, -2), Justification::centred);
             continue;
         }
         g.drawFittedText(e.label, box.withHeight(22).translated(0, 4).toNearestInt(), Justification::centred, 1, 0.6f);
         g.setColour(col::oled.withAlpha(0.65f));
         g.drawLine(box.getX() + 6, box.getY() + 29, box.getRight() - 6, box.getY() + 29, 1.0f);
-        g.setFont(font(Face::mono, 15.0f));
+        g.setFont(font(Face::mono, 16.5f));
         g.setColour(col::oled);
         g.drawFittedText(e.text(), box.withTrimmedTop(30).toNearestInt(), Justification::centred, 1, 0.55f);
     }
