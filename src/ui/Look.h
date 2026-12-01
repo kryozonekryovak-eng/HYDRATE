@@ -50,7 +50,10 @@ enum class Lit { white, orange, blue };
 /* the print's size: the desktop panel prints its small legends and its keys' names larger than set, readable at the
  * window's usual size; the MPC skin's pictures keep 1 */
 inline float printScale = 1.0f;
-inline float printSize(float s) { return s < 14.0f ? juce::jmin(14.0f, s * printScale) : s; }
+inline float printSize(float s) { return s < 14.0f ? juce::jmin(14.0f, s * printScale) : s; }   /* (the buttons' caps) */
+/* the printed legends: readable on a 1080p screen (the window at about 80 %) - small print at least ~15, the rest a
+   fifth larger */
+inline float legendSize(float s) { return printScale > 1.0f ? juce::jmax(s * 1.2f, juce::jmin(15.0f, s * 1.55f)) : s; }
 void drawButton(juce::Graphics &, juce::Rectangle<float> r, const juce::String &text, bool on, bool down, Lit kind,
                 float textSize = 10.0f, bool dimLegend = true);
 void drawLed(juce::Graphics &, juce::Point<float> c, float r, float level, juce::Colour colour);
