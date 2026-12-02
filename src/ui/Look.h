@@ -1,11 +1,10 @@
+
 /* SPDX-License-Identifier: MPL-2.0
  * Copyright (C) 2026 swtdr34mz (HYDRATE) */
-/* DURST's look: a 90s car radio's front crossed with a classic media player's skin - dark grey moulded plastic,
- * ridged title bars, green pixel LCDs with a spectrum analyzer. (Earlier: water and lab glass: a titanium-grey anodised aluminium panel, deep blue anodised trays with
- * turquoise titles, brushed aluminium knob caps on blue-black knurled skirts, endless encoders with turquoise LED
- * rings, slate rubber-topped buttons whose legends light (white, turquoise or ice blue), cyan-on-deep-blue glass
- * displays. The fonts
- * are embedded (Fira Sans, Anonymous Pro: SIL OFL, fonts/). */
+/* HYDRATE - MIDNIGHT SERUM visual identity.
+ * Dark slate chassis, metallic blue-grey surfaces, black knob rings,
+ * electric cyan accents, violet-pink highlights and crisp OLED displays.
+ * Embedded fonts: Fira Sans, Anonymous Pro (SIL OFL, fonts/). */
 #pragma once
 #include <juce_audio_utils/juce_audio_utils.h>
 
@@ -13,9 +12,20 @@ namespace hyui
 {
 namespace col
 {
-const juce::Colour panel{0xff0a5670}, well{0xff031a24}, wellEdge{0xff2a90b0}, title{0xff7ff6ff}, legend{0xffffffff},
-    dim{0xffc6eef8}, orangeLit{0xff6ff4ff}, orangeDim{0xff3aa8c0}, whiteLit{0xffffffff}, blueLit{0xff9ff0ff},
-    oledBg{0xff010c14}, oled{0xffaafcff}, oledDim{0xff4fb6cc}, line{0xffe0faff};
+const juce::Colour panel{0xff202a38},
+    well{0xff080f1b},
+    wellEdge{0xff3d5269},
+    title{0xffb7c8dc},
+    legend{0xffe6edf5},
+    dim{0xff8798aa},
+    orangeLit{0xffef78c8},
+    orangeDim{0xff985b91},
+    whiteLit{0xffffffff},
+    blueLit{0xff3de7ff},
+    oledBg{0xff050914},
+    oled{0xffe5f7ff},
+    oledDim{0xff7895ae},
+    line{0xff536b82};
 }
 
 enum class Face { label, bold, heavy, mono };
@@ -49,17 +59,20 @@ void drawKnobPointer(juce::Graphics &, juce::Rectangle<float> r, float pos);
 void drawLedRing(juce::Graphics &, juce::Point<float> c, float radius, float pos, bool bipolar, bool active);
 /* a button: black, its legend lit (white, orange or blue) when on */
 enum class Lit { white, orange, blue };
-/* the print's size: the desktop panel prints its small legends and its keys' names larger than set, readable at the
- * window's usual size; the MPC skin's pictures keep 1 */
+
+/* the print's size: the desktop panel prints its small legends and its keys' names larger than set,
+   readable at the window's usual size; the MPC skin's pictures keep 1 */
 inline float printScale = 1.0f;
-inline float printSize(float s) { return s < 14.0f ? juce::jmin(14.0f, s * printScale) : s; }   /* (the buttons' caps) */
-/* the printed legends: readable on a 1080p screen (the window at about 80 %) - small print at least ~15, the rest a
-   fifth larger */
+inline float printSize(float s) { return s < 14.0f ? juce::jmin(14.0f, s * printScale) : s; }
+
+/* the printed legends: readable on a 1080p screen */
 inline float legendSize(float s) { return printScale > 1.0f ? juce::jmax(s * 1.2f, juce::jmin(15.0f, s * 1.55f)) : s; }
+
 void drawButton(juce::Graphics &, juce::Rectangle<float> r, const juce::String &text, bool on, bool down, Lit kind,
                 float textSize = 10.0f, bool dimLegend = true);
 void drawLed(juce::Graphics &, juce::Point<float> c, float r, float level, juce::Colour colour);
 void drawLegend(juce::Graphics &, const juce::String &, juce::Rectangle<float>, float size = 12.0f,
                 juce::Justification j = juce::Justification::centred, juce::Colour c = col::legend);
 void drawTag(juce::Graphics &, juce::Rectangle<float> r);
+
 } // namespace hyui
