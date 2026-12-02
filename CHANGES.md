@@ -3,6 +3,9 @@
 The newest first. When the version in CMakeLists.txt goes up and main builds, the release is made by itself with
 the notes of that version from here.
 
+## 2.1.1
+- Fix: the window opens at the size you left it at again. The screen check from the last update shrank it too eagerly; now it only steps in when the window really would not fit on your screen. (Thanks Mywpmusic for the report!)
+
 ## 2.1.0
 - A new look, just for fun: DURST as a translucent aqua case from 1998 - liquid chrome knobs, gel buttons, a dripping chrome logo, pools of water with light dancing on their floor.
 - There is water inside: it moves while you play and rises with the level, bubbles come up.
