@@ -56,7 +56,8 @@ private:
     /* compressor */
     float env = 0.0f, gr = 1.0f;
     /* distort */
-    Biquad dTone[2];
+    Biquad dTone[2], dHp[2];   /* (tone: a low-pass and a high-pass, always both - never a filter switched from one
+                                  kind to the other with its state, which jumped by tens of dB) */
     float dToneSet = -999.0f;
     /* rotary */
     OnePole rotSplit[2];

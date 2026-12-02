@@ -5,6 +5,7 @@
 #include "WindowSize.h"
 #include "Fx.h"
 #include "Waves.h"
+#include "ui/Lcd.h"
 #include <map>
 
 using namespace hyui;
@@ -800,6 +801,10 @@ void Panel::timerCallback()
         s += proc.scopeCopy(100) * 1000.0 + proc.scopeCopy(300);
     for (int l = 0; l < 5; l++)
         s += proc.lfoNow[l].load() * 0.3;
+    if (proc.patchName().length() > 17)                          /* (a long name scrolls) */
+        s += (double)(juce::Time::getMillisecondCounter() / 260u);
+    if (proc.voicesNow.load() > 0 || waterLevel > 0.01f)          /* (the water moves while it plays) */
+        s += juce::Time::getMillisecondCounterHiRes();
     if (s != sig) {
         sig = s;
         repaint();
@@ -1349,20 +1354,54 @@ void Panel::paintBackground(juce::Graphics &g, float density)
         drop.closeSubPath();
         g.setColour(Colours::black.withAlpha(0.35f));
         g.fillPath(drop, AffineTransform::translation(1.5f, 2.5f));
-        g.setGradientFill(ColourGradient(col::title.brighter(0.5f), x + 12, y + 30, col::title.darker(0.6f), x + 50, y + 80, false));
+        g.setGradientFill(ColourGradient(Colour(0xffc8fbff), x + 12, y + 30, Colour(0xff0a6f9a), x + 50, y + 80, false));
         g.fillPath(drop);
         g.setColour(Colours::white.withAlpha(0.55f));                 /* the drop's glint */
         g.fillEllipse(x + 14, y + 44, 9, 15);
         g.setColour(Colours::white.withAlpha(0.25f));
         g.strokePath(drop, PathStrokeType(1.0f));
-        g.setFont(font(Face::heavy, 40.0f).withExtraKerningFactor(0.14f));
-        g.setColour(Colours::black.withAlpha(0.35f));
-        g.drawText("DURST", Rectangle<float>(98, 39, 210, 46), Justification::centredLeft);
-        g.setColour(col::legend);
-        g.drawText("DURST", Rectangle<float>(97, 37, 210, 46), Justification::centredLeft);
-        g.setFont(font(Face::bold, 13.5f).withExtraKerningFactor(0.2f));
-        g.setColour(col::title);
-        g.drawText("WAVE MORPHING SYNTH", Rectangle<float>(99, 84, 210, 18), Justification::centredLeft);
+        /* the name in liquid chrome, leaning forward, dripping */
+        {
+            Graphics::ScopedSaveState ss(g);
+            g.addTransform(AffineTransform::shear(-0.2f, 0.0f).translated(0.2f * 60.0f, 0.0f));
+            g.setFont(font(Face::heavy, 44.0f).withExtraKerningFactor(0.08f));
+            GlyphArrangement ga;
+            ga.addLineOfText(g.getCurrentFont(), "DURST", 97.0f, 76.0f);
+            Path letters;
+            ga.createPath(letters);
+            /* the drips: drops running down from the letters' feet */
+            const float dl[] = {13.0f, 0.0f, 20.0f, 8.0f, 15.0f};
+            for (int k = 0; k < ga.getNumGlyphs() && k < 5; k++) {
+                if (dl[k] <= 0.0f) continue;
+                auto gb = ga.getGlyph(k).getBounds();
+                juce::ignoreUnused(gb);
+                float x0 = gb.getX() + gb.getWidth() * (k % 2 ? 0.7f : 0.32f), len = dl[k], w = 3.4f + (float)(k % 3) * 0.9f;
+                float by = ga.getGlyph(k).getBaselineY() - 3.0f;
+                len *= 0.7f;
+                letters.addRoundedRectangle(x0 - w * 0.5f, by, w, len, w * 0.5f);
+                letters.addEllipse(x0 - w * 0.8f, by + len - w * 0.4f, w * 1.6f, w * 1.9f);
+            }
+            g.setColour(Colour(0xff28d8ff).withAlpha(0.35f));
+            g.strokePath(letters, PathStrokeType(7.0f, PathStrokeType::curved, PathStrokeType::rounded));
+            g.setColour(Colour(0xff001a24).withAlpha(0.85f));
+            g.fillPath(letters, AffineTransform::translation(2.0f, 3.0f));
+            g.strokePath(letters, PathStrokeType(3.0f, PathStrokeType::curved, PathStrokeType::rounded));
+            ColourGradient chrome(Colour(0xffffffff), 0, 44, Colour(0xffe8fcff), 0, 100, false);
+            chrome.addColour(0.22, Colour(0xffeaf6fa));
+            chrome.addColour(0.36, Colour(0xff8fb2c0));
+            chrome.addColour(0.40, Colour(0xff02121a));
+            chrome.addColour(0.50, Colour(0xff1e6f8e));
+            chrome.addColour(0.62, Colour(0xff9ff0ff));
+            g.setGradientFill(chrome);
+            g.fillPath(letters);
+            g.setColour(Colours::white.withAlpha(0.8f));
+            g.strokePath(letters, PathStrokeType(0.8f));
+        }
+        g.setFont(font(Face::heavy, 13.5f).withExtraKerningFactor(0.2f));
+        g.setColour(Colour(0xff001a24).withAlpha(0.6f));
+        g.drawText("WAVE MORPHING SYNTH", Rectangle<float>(100, 105, 210, 18), Justification::centredLeft);
+        g.setColour(Colours::white);
+        g.drawText("WAVE MORPHING SYNTH", Rectangle<float>(99, 104, 210, 18), Justification::centredLeft);
         drawTag(g, Rectangle<float>(36, 150, 138, 28));
     }
 
@@ -1379,8 +1418,7 @@ void Panel::paintBackground(juce::Graphics &g, float density)
     /* PATCH */
     drawWell(g, R_MAIN, "PATCH");
     drawLegend(g, "SELECT", Rectangle<float>(624, 178, 88, 14), 10.0f, Justification::centred, col::dim);
-    g.setColour(col::oledBg);
-    g.fillRoundedRectangle(R_SMALL.expanded(6.0f), 9.0f);
+    lcd::glass(g, R_SMALL.expanded(4.0f), 5.0f);
 
     /* MODULES */
     drawWell(g, R_MS, "MODULES");
@@ -1390,8 +1428,7 @@ void Panel::paintBackground(juce::Graphics &g, float density)
 
     /* CONTROL */
     drawWell(g, R_MC, "CONTROL");
-    g.setColour(col::oledBg);
-    g.fillRoundedRectangle(R_DISP.expanded(6.0f), 10.0f);
+    lcd::glass(g, R_DISP.expanded(4.0f), 7.0f);
     for (int i = 0; i < 8; i++)
         drawLegend(g, String(i + 1), Rectangle<float>(mcX(i) - 12, MCY + MCK / 2 + 16, 24, 16), 11.0f, Justification::centred, col::dim);
     drawLegend(g, "PAGE", Rectangle<float>(1030, 376, 82, 16), 10.0f, Justification::centred, col::dim);
@@ -1432,31 +1469,28 @@ void Panel::paintMainDisplay(juce::Graphics &g)
 {
     using namespace juce;
     auto r = R_SMALL;
-    g.setColour(col::oledBg);
-    g.fillRoundedRectangle(r.expanded(4), 4.0f);
-    g.setColour(Colour(0xff2c2c30));
-    g.drawRoundedRectangle(r.expanded(4), 4.0f, 1.2f);
-    /* the top line: the patch's number and category */
-    g.setFont(font(Face::mono, 12.5f));
-    g.setColour(col::oledDim);
+    lcd::glass(g, r.expanded(4), 5.0f);
+    /* the top line: the patch's number and category, or a message, or the split; on the right the rate and voices */
+    auto top = r.reduced(6, 4).withHeight(14);
     int prog = proc.getCurrentProgram();
-    g.drawText(juce::String(prog + 1).paddedLeft('0', 3) + "  " + proc.patchCategory().toUpperCase(), r.reduced(6, 4).withHeight(14), Justification::centredLeft);
-    if (juce::Time::getMillisecondCounter() < flashUntil) {
-        g.setColour(Colour(0xff121214));
-        g.fillRect(r.reduced(4, 2).withHeight(18));
-        g.setColour(col::orangeLit);
-        g.drawText(flashText, r.reduced(6, 4).withHeight(14), Justification::centredLeft);
-    } else if (proc.splitLearn.load()) {
-        g.setColour(col::blueLit);
-        g.drawText("SPLIT: PLAY KEY", r.reduced(6, 4).withHeight(14), Justification::centredRight);
-    } else if (proc.apvts.getRawParameterValue("low_split")->load() > 0.5f) {
-        int sn = (int)proc.apvts.getRawParameterValue("split_note")->load();
-        g.setColour(col::blueLit);
-        g.drawText("SPLIT " + juce::MidiMessage::getMidiNoteName(sn, true, true, 3), r.reduced(6, 4).withHeight(14), Justification::centredRight);
+    juce::String right;
+    if (proc.splitLearn.load())
+        right = "SPLIT: PLAY KEY";
+    else if (proc.apvts.getRawParameterValue("low_split")->load() > 0.5f)
+        right = "SPLIT " + juce::MidiMessage::getMidiNoteName((int)proc.apvts.getRawParameterValue("split_note")->load(), true, true, 3);
+    if (juce::Time::getMillisecondCounter() < flashUntil)
+        lcd::text(g, flashText, top, 1.75f, Justification::centredLeft, lcd::lit);
+    else {
+        lcd::text(g, juce::String(prog + 1).paddedLeft('0', 3) + " " + proc.patchCategory(), top.withWidth(top.getWidth() * 0.5f), 1.75f,
+                  Justification::centredLeft, lcd::dimLit);
+        if (right.isEmpty())
+            right = juce::String((int)std::lround(proc.getSampleRate() / 1000.0)) + "KHZ " +
+                    (proc.apvts.getRawParameterValue("voices")->load() > 0.5f ? "16" : "8") + "VOX";
+        lcd::text(g, right, top.withTrimmedLeft(top.getWidth() * 0.5f), 1.75f, Justification::centredRight, lcd::lit);
     }
     /* the wave: the oscillator's when an oscillator page is open, else the output's scope */
-    auto wv = Rectangle<float>(r.getX() + 6, r.getY() + 22, r.getWidth() - 12, 62);
-    Path p;
+    auto wv = Rectangle<float>(r.getX() + 6, r.getY() + 24, r.getWidth() - 12, 60);
+    std::vector<float> ys;
     bool oscView = module >= M_OSC1 && module <= M_OSC3;
     if (oscView) {
         int o = module - M_OSC1;
@@ -1480,102 +1514,146 @@ void Panel::paintMainDisplay(juce::Graphics &g)
             tA = W.table(juce::jlimit(0, NWAVE - 1, (int)proc.value(pOsc(o, OS_WAVE))), 2);
         for (int i = 0; i <= 128; i++) {
             float x = (float)i / 128.0f;
-            float y = (tA ? readTab(tA, x) * (1 - a) : 0.0f) + (tB ? readTab(tB, x) * a : 0.0f);
-            float px = wv.getX() + x * wv.getWidth(), py = wv.getCentreY() - y * wv.getHeight() * 0.45f;
-            if (i == 0) p.startNewSubPath(px, py); else p.lineTo(px, py);
+            ys.push_back((tA ? readTab(tA, x) * (1 - a) : 0.0f) + (tB ? readTab(tB, x) * a : 0.0f));
         }
     } else {
-        /* the scope: a cycle found at a rising zero crossing */
-        int start = 0;
-        for (int i = 1; i < 256; i++)
-            if (proc.scopeCopy(i - 1) <= 0.0f && proc.scopeCopy(i) > 0.0f) { start = i; break; }
-        float pk = 0.05f;
-        for (int i = 0; i < 256; i++)
-            pk = juce::jmax(pk, std::fabs(proc.scopeCopy(start + i)));
-        for (int i = 0; i < 256; i++) {
-            float y = proc.scopeCopy(start + i) / pk;
-            float px = wv.getX() + (float)i / 255.0f * wv.getWidth(), py = wv.getCentreY() - y * wv.getHeight() * 0.45f;
-            if (i == 0) p.startNewSubPath(px, py); else p.lineTo(px, py);
+        /* the output's spectrum: 19 bands from 50 Hz to 16 kHz (Goertzel over the last 512 samples, Hann window) */
+        const int NB = 19;
+        double sr = juce::jmax(8000.0, proc.getSampleRate());
+        for (int b = 0; b < NB; b++) {
+            double f = 50.0 * std::pow(16000.0 / 50.0, (double)b / (double)(NB - 1));
+            double w = juce::MathConstants<double>::twoPi * f / sr, cw = 2.0 * std::cos(w), s1 = 0, s2 = 0;
+            for (int i = 0; i < 512; i++) {
+                double win = 0.5 - 0.5 * std::cos(juce::MathConstants<double>::twoPi * i / 511.0);
+                double s0 = proc.scopeCopy(i) * win + cw * s1 - s2;
+                s2 = s1; s1 = s0;
+            }
+            double mag = std::sqrt(juce::jmax(0.0, s1 * s1 + s2 * s2 - cw * s1 * s2)) / 128.0;
+            float db = 20.0f * std::log10((float)mag + 1e-6f);
+            float lv = juce::jlimit(0.0f, 1.0f, (db + 60.0f) / 60.0f);
+            specLev[b] = lv > specLev[b] ? lv : juce::jmax(lv, specLev[b] - 0.06f);
+            specPeak[b] = specLev[b] > specPeak[b] ? specLev[b] : juce::jmax(0.0f, specPeak[b] - 0.012f);
         }
+        lcd::spectrum(g, wv, specLev, specPeak, NB);
     }
-    g.setColour(col::blueLit.withAlpha(0.25f));
-    g.strokePath(p, PathStrokeType(3.0f));
-    g.setColour(Colour(0xffbfe4ff));
-    g.strokePath(p, PathStrokeType(1.3f));
-    g.setFont(font(Face::mono, 14.0f));
-    g.setColour(col::oled);
-    g.drawFittedText(proc.patchName(), Rectangle<int>((int)r.getX() + 4, (int)r.getBottom() - 24, (int)r.getWidth() - 8, 18), Justification::centred, 1, 0.7f);
+    if (oscView) {
+        lcd::curve(g, wv, 3.0f, [&ys](float x) {
+            float f = x * (float)(ys.size() - 1);
+            int i = juce::jlimit(0, (int)ys.size() - 1, (int)f);
+            return ys[(size_t)i] * 0.9f;
+        });
+    }
+    /* the name: scrolls along when it is longer than the display, as a player's title does */
+    {
+        auto nr = Rectangle<float>(r.getX() + 6, r.getBottom() - 24, r.getWidth() - 12, 20);
+        juce::String nm = proc.patchName().toUpperCase();
+        int cells = (int)std::floor((nr.getWidth() + 2.4f) / (2.4f * 6.0f) + 0.01f);
+        if (nm.length() > cells) {
+            juce::String loop = nm + "  ***  ";
+            int off = (int)((juce::Time::getMillisecondCounter() / 260u) % (juce::uint32)loop.length());
+            juce::String shown = (loop + loop).substring(off, off + cells);
+            lcd::text(g, shown, nr, 2.4f, Justification::centredLeft, lcd::lit, 1, 1.0f);
+        } else
+            lcd::text(g, nm, nr, 2.4f);
+    }
+}
+
+/* the water in the case: its level rises with what plays, its surface moves while it plays, bubbles come up */
+void Panel::paintWater(juce::Graphics &g)
+{
+    using namespace juce;
+    float pk = 0.0f;
+    for (int i = 0; i < 512; i += 4) pk = jmax(pk, std::fabs(proc.scopeCopy(i)));
+    waterLevel += (jlimit(0.0f, 1.0f, pk * 1.6f) - waterLevel) * (pk * 1.6f > waterLevel ? 0.25f : 0.04f);
+    double t = juce::Time::getMillisecondCounterHiRes() * 0.001;
+    float calm = proc.voicesNow.load() > 0 || waterLevel > 0.01f ? 1.0f : 0.25f;
+    float base = (float)H - 118.0f - waterLevel * 190.0f;
+    Path w;
+    w.startNewSubPath(0, (float)H);
+    for (float x = 0; x <= (float)W + 8; x += 8.0f) {
+        float y = base + calm * (5.0f * std::sin(x * 0.012f + (float)t * 1.7f) + 3.0f * std::sin(x * 0.031f - (float)t * 2.3f)
+                                 + 1.5f * std::sin(x * 0.07f + (float)t * 3.1f));
+        w.lineTo(x, y);
+    }
+    w.lineTo((float)W + 8, (float)H);
+    w.closeSubPath();
+    g.setGradientFill(ColourGradient(Colour(0x3a40d8ff), 0, base, Colour(0x6a00304a), 0, (float)H, false));
+    g.fillPath(w);
+    /* the surface: a bright wet line and the dark just below it */
+    Path surf;
+    for (float x = 0; x <= (float)W + 8; x += 8.0f) {
+        float y = base + calm * (5.0f * std::sin(x * 0.012f + (float)t * 1.7f) + 3.0f * std::sin(x * 0.031f - (float)t * 2.3f)
+                                 + 1.5f * std::sin(x * 0.07f + (float)t * 3.1f));
+        if (x == 0) surf.startNewSubPath(x, y); else surf.lineTo(x, y);
+    }
+    g.setColour(Colour(0x2a001820));
+    g.strokePath(surf, PathStrokeType(5.0f), AffineTransform::translation(0, 4.0f));
+    g.setColour(Colour(0xccdffcff));
+    g.strokePath(surf, PathStrokeType(1.6f));
+    /* bubbles rising from the floor */
+    Random rnd(42);
+    for (int i = 0; i < 26; i++) {
+        float x = rnd.nextFloat() * (float)W, sp = 30.0f + rnd.nextFloat() * 50.0f, rad = 1.5f + rnd.nextFloat() * 4.5f;
+        float span = (float)H - base;
+        float y = (float)H - std::fmod((float)t * sp * calm + rnd.nextFloat() * span, jmax(10.0f, span));
+        x += 4.0f * std::sin((float)t * 2.0f + (float)i);
+        g.setColour(Colour(0xffdffcff).withAlpha(0.5f));
+        g.drawEllipse(x - rad, y - rad, rad * 2, rad * 2, 0.9f);
+        g.setColour(Colours::white.withAlpha(0.8f));
+        g.fillEllipse(x - rad * 0.5f, y - rad * 0.55f, rad * 0.5f, rad * 0.4f);
+    }
 }
 
 void Panel::paintDisplay(juce::Graphics &g)
 {
     using namespace juce;
     auto r = R_DISP;
-    g.setColour(col::oledBg);
-    g.fillRoundedRectangle(r.expanded(4.0f), 8.0f);
-    g.setColour(col::title.withAlpha(0.18f));
-    g.drawRoundedRectangle(r.expanded(4.0f), 8.0f, 1.0f);
+    lcd::glass(g, r.expanded(4.0f), 7.0f);
     /* the head line: the module, its page; on HOME the voices and the tempo */
-    g.setFont(font(Face::mono, 14.0f));
-    g.setColour(col::oledDim);
     juce::String head = moduleName(module);
     if (module == M_MACRO && macroSel >= 0)
         head += " - " + juce::String(MACRO_NAME[juce::jlimit(0, NMACRONAME - 1, (int)proc.value(P_MC_NAME1 + macroSel))]) + " " + juce::String(macroSel + 1);
     int np = pages();
-    g.setColour(col::oled);
-    g.drawText(head, Rectangle<float>(r.getX() + 10, r.getY() + 4, 330, 16), Justification::centredLeft);
-    g.setColour(col::oledDim);
+    auto headR = Rectangle<float>(r.getX() + 10, r.getY() + 6, r.getWidth() - 20, 16);
+    juce::String info;
     if (np > 1)
-        g.drawText("PAGE " + juce::String(juce::jmin(page, np - 1) + 1) + "/" + juce::String(np), Rectangle<float>(r.getRight() - 130, r.getY() + 4, 120, 16), Justification::centredRight);
+        info = "PAGE " + juce::String(juce::jmin(page, np - 1) + 1) + "/" + juce::String(np);
     if (module == M_HOME)
-        g.drawText(juce::String(proc.voicesNow.load()) + " VOICES  " + juce::String(proc.bpmNow.load(), 1) + " BPM",
-                   Rectangle<float>(r.getRight() - 250, r.getY() + 4, 240, 16), Justification::centredRight);
-    g.setColour(col::oledDim.withAlpha(0.35f));
-    g.drawLine(r.getX() + 8, r.getY() + 24, r.getRight() - 8, r.getY() + 24, 1.0f);
+        info = juce::String(proc.voicesNow.load()) + " VOICES " + juce::String(proc.bpmNow.load(), 1) + " BPM";
+    lcd::text(g, head, headR.withWidth(headR.getWidth() * 0.55f), 2.0f, Justification::centredLeft);
+    if (info.isNotEmpty())
+        lcd::text(g, info, headR.withTrimmedLeft(headR.getWidth() * 0.55f), 2.0f, Justification::centredRight, lcd::dimLit);
+    g.setColour(lcd::dimLit.withAlpha(0.35f));
+    g.fillRect(Rectangle<float>(r.getX() + 8, r.getY() + 26, r.getWidth() - 16, 1.5f));
     /* eight fields, one over each key and encoder */
     auto es = entries();
     for (int i = 0; i < 8; i++) {
-        auto c = Rectangle<float>(r.getX() + MCW * (float)i, r.getY() + 28.0f, MCW, r.getHeight() - 32.0f);
+        auto c = Rectangle<float>(r.getX() + MCW * (float)i, r.getY() + 30.0f, MCW, r.getHeight() - 34.0f);
         if (i > 0) {
-            g.setColour(col::oledDim.withAlpha(0.18f));
-            g.drawLine(c.getX(), c.getY() + 8, c.getX(), c.getBottom() - 8, 1.0f);
+            g.setColour(lcd::dimLit.withAlpha(0.22f));
+            for (float y = c.getY() + 6; y < c.getBottom() - 6; y += 4.0f)
+                g.fillRect(c.getX() - 0.75f, y, 1.5f, 2.0f);
         }
         const Entry &e = es[(size_t)i];
-        if (!e.valid() || !e.text)
-            continue;
         auto box = c.reduced(5, 4);
-        if (i == touched) {
-            g.setColour(col::title.withAlpha(0.14f));
-            g.fillRoundedRectangle(box, 5.0f);
-        }
-        g.setColour(col::oledDim);
-        g.setFont(font(Face::mono, 13.0f));
-        g.drawFittedText(e.label, box.withHeight(34).toNearestInt(), Justification::centred, 2, 0.6f);
-        if (e.text2) {
-            g.setFont(font(Face::mono, 15.0f));
-            g.setColour(e.editSecond ? col::oledDim : col::oled);
-            g.drawFittedText(e.text(), box.withTrimmedTop(44).withHeight(40).toNearestInt(), Justification::centred, 2, 0.55f);
-            g.setFont(font(Face::mono, 13.5f));
-            g.setColour(e.editSecond ? col::oled : col::oledDim);
-            g.drawFittedText(e.text2(), box.withTrimmedTop(92).withHeight(60).toNearestInt(), Justification::centred, 3, 0.55f);
+        if (!e.valid() || !e.text) {
+            lcd::text(g, {}, box.withHeight(30), 1.6f, Justification::centred, lcd::dimLit, 2);
             continue;
         }
-        g.setFont(font(Face::mono, 18.0f));
-        g.setColour(col::oled);
-        g.drawFittedText(e.text(), box.withTrimmedTop(48).withHeight(52).toNearestInt(), Justification::centred, 2, 0.5f);
-        /* the value as a bar (bipolar: from the middle) */
-        if (e.getN) {
-            float n = juce::jlimit(0.0f, 1.0f, e.getN());
-            auto bar = Rectangle<float>(box.getX() + 6, box.getBottom() - 22, box.getWidth() - 12, 6);
-            g.setColour(col::oledDim.withAlpha(0.25f));
-            g.fillRoundedRectangle(bar, 3.0f);
-            g.setColour(col::title);
-            if (e.bip) {
-                float m = bar.getCentreX(), x = bar.getX() + bar.getWidth() * n;
-                g.fillRoundedRectangle(Rectangle<float>(juce::jmin(m, x), bar.getY(), juce::jmax(2.0f, std::fabs(x - m)), bar.getHeight()), 3.0f);
-            } else
-                g.fillRoundedRectangle(bar.withWidth(juce::jmax(3.0f, bar.getWidth() * n)), 3.0f);
+        if (i == touched) {
+            g.setColour(lcd::glow.withAlpha(0.13f));
+            g.fillRect(box);
         }
+        lcd::text(g, e.label, box.withHeight(30), 1.6f, Justification::centred, lcd::dimLit, 2);
+        if (e.text2) {
+            lcd::text(g, e.text(), box.withTrimmedTop(40).withHeight(40), 2.0f, Justification::centred, e.editSecond ? lcd::dimLit : lcd::lit, 2);
+            lcd::text(g, e.text2(), box.withTrimmedTop(88).withHeight(64), 1.7f, Justification::centred, e.editSecond ? lcd::lit : lcd::dimLit, 3);
+            continue;
+        }
+        lcd::text(g, e.text(), box.withTrimmedTop(44).withHeight(64), 2.8f, Justification::centred, lcd::lit, 2, 0.5f);
+        /* the value as a bar of blocks (bipolar: from the middle) */
+        if (e.getN)
+            lcd::bar(g, Rectangle<float>(box.getX() + 4, box.getBottom() - 24, box.getWidth() - 8, 8), e.getN(), e.bip, 10);
     }
 }
 
@@ -1606,6 +1684,7 @@ void Panel::paint(juce::Graphics &g)
         }
         g.drawImage(zoomCache, zoomR, RectanglePlacement::stretchToFit);
     }
+    paintWater(g);
     auto es = entries();
     for (const auto &c : ctls) {
         switch (c.kind) {
@@ -1630,7 +1709,7 @@ void Panel::paint(juce::Graphics &g)
             float R = c.r.getWidth() * 0.5f + 8.0f;
             g.setGradientFill(ColourGradient(col::blueLit.withAlpha(0.55f), ctr.x, ctr.y, col::blueLit.withAlpha(0.0f), ctr.x + R + 14, ctr.y, true));
             g.fillEllipse(ctr.x - R - 14, ctr.y - R - 14, (R + 14) * 2, (R + 14) * 2);
-            g.setColour(Colour(0xff7fc4ff));
+            g.setColour(col::orangeLit);
             g.drawEllipse(ctr.x - R, ctr.y - R, R * 2, R * 2, 3.0f);
             drawKnobBody(g, c.r);
             break;
@@ -1653,24 +1732,17 @@ void Panel::paint(juce::Graphics &g)
         paramText(t, proc.value(t), ty, sizeof ty, false);
         paramText(cu, proc.value(cu), cv, sizeof cv, false);
         paramText(re, proc.value(re), rv, sizeof rv, false);
-        g.setColour(col::oledBg);
-        g.fillRoundedRectangle(R_FDISP, 7.0f);
-        g.setFont(font(Face::mono, 15.0f));
-        g.setColour(col::title);
-        g.drawText(filterSel ? "FILTER 2" : "FILTER 1", R_FDISP.reduced(12, 0), Justification::centredLeft);
-        g.setColour(col::oled);
-        g.drawFittedText(juce::String(ty) + "   CUT " + juce::String(cv) + "   RES " + juce::String(rv), R_FDISP.reduced(12, 0).withTrimmedLeft(96).toNearestInt(),
-                         Justification::centredRight, 1, 0.6f);
+        lcd::glass(g, R_FDISP, 5.0f);
+        auto fr = R_FDISP.reduced(10, 0);
+        lcd::text(g, filterSel ? "FILTER 2" : "FILTER 1", fr.withWidth(110), 2.2f, Justification::centredLeft, lcd::dimLit);
+        lcd::text(g, juce::String(ty) + "  CUT " + juce::String(cv) + "  RES " + juce::String(rv), fr.withTrimmedLeft(112), 2.2f,
+                  Justification::centredRight, lcd::lit, 1, 0.65f);
     }
     /* the macros' names, the arp's stepped settings */
     for (int m = 0; m < NMACRO; m++) {
         auto strip = Rectangle<float>(macX(m) - 47, 782, 94, 30);
-        g.setColour(col::oledBg);
-        g.fillRoundedRectangle(strip, 6.0f);
-        g.setFont(font(Face::mono, 14.5f));
-        g.setColour(col::oled);
-        g.drawFittedText(MACRO_NAME[juce::jlimit(0, NMACRONAME - 1, (int)proc.value(P_MC_NAME1 + m))], strip.reduced(5, 2).toNearestInt(),
-                         Justification::centred, 1, 0.6f);
+        lcd::glass(g, strip, 4.0f);
+        lcd::text(g, MACRO_NAME[juce::jlimit(0, NMACRONAME - 1, (int)proc.value(P_MC_NAME1 + m))], strip.reduced(5, 2), 1.9f);
     }
     {
         const int ap[4] = {P_AR_MODE, P_AR_OCT, P_AR_DIV, P_AR_SWING};

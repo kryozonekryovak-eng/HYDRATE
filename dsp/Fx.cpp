@@ -173,6 +173,8 @@ void FxUnit::clearState()
             b.clear();
     dTone[0].clear();
     dTone[1].clear();
+    dHp[0].clear();
+    dHp[1].clear();
     env = 0;
     gr = 1;
     holdL = holdR = holdPh = 0;
@@ -227,6 +229,11 @@ void FxUnit::process(float *L, float *R, int n)
             continue;
         float l = L[i], r = R[i], wl = l, wr = r;
         run(wl, wr);
+        if (!std::isfinite(wl) || !std::isfinite(wr)) {   /* (a safety net: never pass a broken value on to the host) */
+            clearState();
+            wl = l;
+            wr = r;
+        }
         float m = sWet * xf;
         L[i] = l + (wl - l) * m;
         R[i] = r + (wr - r) * m;
@@ -236,6 +243,7 @@ void FxUnit::process(float *L, float *R, int n)
             for (auto &b : lf[c]) b.flush();
             for (auto &b : eq[c]) b.flush();
             dTone[c].flush();
+            dHp[c].flush();
         }
 }
 
@@ -423,13 +431,12 @@ void FxUnit::run(float &l, float &r)
         float drive = V(0) / 128.0f, tone = V(1), asym = V(2) / 128.0f, curve = V(3) / 128.0f, outDb = V(4);
         if (std::fabs(tone - dToneSet) > 0.1f) {
             dToneSet = tone;
+            /* below 0 the low-pass closes, above 0 the high-pass opens; the high-pass also keeps the shaper's DC out */
+            float lp = tone < 0.0f ? 20000.0f * std::pow(0.03f, -tone / 64.0f) : 20000.0f;
+            float hp = tone > 0.0f ? maxf(16.0f, 20.0f * std::pow(100.0f, tone / 64.0f)) : 16.0f;
             for (int c = 0; c < 2; c++) {
-                if (tone < 0.0f)
-                    dTone[c].set(0, sr, 20000.0f * std::pow(0.03f, -tone / 64.0f), 0.7f, 0);
-                else if (tone > 0.0f)
-                    dTone[c].set(1, sr, 20.0f * std::pow(100.0f, tone / 64.0f), 0.7f, 0);
-                else
-                    dTone[c].set(0, sr, 20000.0f, 0.5f, 0);
+                dTone[c].set(0, sr, lp, 0.7f, 0);
+                dHp[c].set(1, sr, hp, 0.7f, 0);
             }
         }
         float pre = std::pow(10.0f, drive * 36.0f / 20.0f), og = std::pow(10.0f, outDb / 20.0f), bias = asym * 0.6f;
@@ -440,8 +447,8 @@ void FxUnit::run(float &l, float &r)
             float y = curve < 0.5f ? lerpf(soft, hard, curve * 2.0f) : lerpf(hard, fold, (curve - 0.5f) * 2.0f);
             return y - softT(bias) * (1.0f - curve * 0.5f);
         };
-        l = dTone[0].run(shape(l)) * og;
-        r = dTone[1].run(shape(r)) * og;
+        l = dHp[0].run(dTone[0].run(shape(l))) * og;
+        r = dHp[1].run(dTone[1].run(shape(r))) * og;
         break;
     }
     default: break;
