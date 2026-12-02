@@ -13,6 +13,21 @@ namespace hyui
 {
 namespace col
 {
+const juce::Colour panel{0xff202a38},
+    well{0xff080f1b},
+    wellEdge{0xff3d5269},
+    title{0xffb7c8dc},
+    legend{0xffe6edf5},
+    dim{0xff8798aa},
+    orangeLit{0xffef78c8},
+    orangeDim{0xff985b91},
+    whiteLit{0xffffffff},
+    blueLit{0xff3de7ff},
+    oledBg{0xff050914},
+    oled{0xffe5f7ff},
+    oledDim{0xff7895ae},
+    line{0xff536b82};
+}
 const juce::Colour panel{0xff0a5670}, well{0xff031a24}, wellEdge{0xff2a90b0}, title{0xff7ff6ff}, legend{0xffffffff},
     dim{0xffc6eef8}, orangeLit{0xff6ff4ff}, orangeDim{0xff3aa8c0}, whiteLit{0xffffffff}, blueLit{0xff9ff0ff},
     oledBg{0xff010c14}, oled{0xffaafcff}, oledDim{0xff4fb6cc}, line{0xffe0faff};
